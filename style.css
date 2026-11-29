@@ -20,6 +20,7 @@
   /* rival markers on the dot plot only; checked against protan, deutan and tritan simulation */
   --rk: #4b4fb8;
   --rf: #9c5d00;
+  --rt: #8e3f8f;
   --coming-bg: #f7ecd2;
   --coming-fg: #6b4a00;
   --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
@@ -47,6 +48,7 @@
     --chip-n: #24282d;
     --rk: #9ab0ff;
     --rf: #e8a54b;
+    --rt: #f5b8e6;
     --coming-bg: #33290f;
     --coming-fg: #f0d08a;
   }
@@ -411,9 +413,15 @@ td.bar.trail { --bar-c: var(--lose); }
   .scores th[scope="col"].num { min-width: 0; }
   .compare .fn { display: block; }
   td.best::before { margin-right: .25em; }
-  /* the comparison has four score columns (two of ours, two rivals) */
-  .compare thead th:first-child { width: 30%; }
-  .compare td { padding-left: .25rem; padding-right: .25rem; }
+  /* Four score columns on the model cards and five in the comparison, with names such as
+     "FinBERT (ProsusAI)": smaller, unspaced headers and tighter cells so no word is split */
+  .scores thead th:first-child { width: 30%; }
+  .compare thead th:first-child { width: 22%; }
+  .compare { font-size: .7rem; }
+  .scores thead th, .compare thead th { font-size: .58rem; letter-spacing: 0; text-transform: none; }
+  .scores th, .scores td, .compare th, .compare td { padding-left: .1rem; padding-right: .1rem; }
+  .scores tr > :first-child, .compare tr > :first-child { padding-left: 0; }
+  .scores tbody th, .compare tbody th { font-size: .66rem; hyphens: auto; }
 }
 
 /* ---------- Dot plot ---------- */
@@ -428,6 +436,7 @@ td.bar.trail { --bar-c: var(--lose); }
 .key.k::before { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--rk); }
 .key.s::before { width: 10px; height: 10px; border: 2px solid var(--accent); }
 .key.f::before { width: 9px; height: 9px; background: var(--rf); transform: rotate(45deg); }
+.key.t::before { width: 13px; height: 12px; background: var(--rt); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .key.line-a::before, .key.line-b::before, .key.line-c::before { width: 14px; height: 2px; background: var(--accent); }
 .key.line-b::before { background: var(--lose); }
 .key.line-c::before { background: var(--ink-2); }
@@ -466,18 +475,21 @@ td.bar.trail { --bar-c: var(--lose); }
 .pt { position: absolute; inset: 0; pointer-events: none; transform: translateX(calc((var(--v) - .6) * 250%)); }
 .pt::before { content: ""; position: absolute; top: 50%; left: 0; }
 .pt.ours { z-index: 1; }
-.pt.k, .pt.f { z-index: 2; }
+.pt.k, .pt.f, .pt.t { z-index: 2; }
 .pt.s { z-index: 3; }
 .pt.ours::before { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--paper); }
 .pt.k::before { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; border: 2px solid var(--rk); background: var(--paper); }
 /* Our second model: an open accent square, on top so it shows where it overlaps the filled dot */
 .pt.s::before { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border: 2px solid var(--accent); background: transparent; box-shadow: 0 0 0 1.5px var(--paper); }
 .pt.f::before { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--rf); transform: rotate(45deg); }
+/* FinBERT-tone: a filled triangle, a shape no other marker uses */
+.pt.t::before { width: 13px; height: 12px; margin: -6px 0 0 -6.5px; background: var(--rt); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 /* Values printed on the plot: ours above its dot, the best rival's below its marker */
 .val { position: absolute; left: 0; transform: translateX(-50%); font-size: .7rem; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pt.ours .val { top: 2px; color: var(--accent); font-weight: 650; }
 .pt.k .val { bottom: 2px; color: var(--rk); }
 .pt.f .val { bottom: 2px; color: var(--rf); }
+.pt.t .val { bottom: 2px; color: var(--rt); }
 .seg {
   position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--accent);
   left: calc((var(--a) - .6) * 250%); width: calc((var(--b) - var(--a)) * 250%);

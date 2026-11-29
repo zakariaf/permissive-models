@@ -22,25 +22,26 @@
       "metric": "Macro-F1",
       "rivals": [
         {"id": "Kenpache/finbert-multilingual-v2", "short": "Kenpache v2", "note": "Apache-2.0, fine-tuned from jhu-clsp/mmBERT-base, 307,532,547 parameters (about 2.2 times ours), no Italian, Portuguese or Dutch"},
-        {"id": "ProsusAI/finbert", "short": "finbert", "note": "English only, CC BY-NC-SA 4.0 (not for commercial use)"}
+        {"id": "ProsusAI/finbert", "short": "FinBERT (ProsusAI)", "note": "English only, CC BY-NC-SA 4.0 (not for commercial use)"},
+        {"id": "yiyanghkust/finbert-tone", "short": "FinBERT-tone", "note": "English only, no licence on its Hub page (the authors' GitHub repository yya518/FinBERT, which links to it, is Apache-2.0, but neither page says that covers these weights; ask the authors before commercial use), fine-tuned on 10,000 hand-labelled sentences from analyst reports"}
       ],
       "scores": [
         {"test_set": "Real company announcements, seven languages (labelled by two of our three teachers, so it favours us)", "lang": "de, en, es, fr, it, nl, pt", "n": 5021, "score": 0.9268,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.8699, "ProsusAI/finbert": null}},
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.8699, "ProsusAI/finbert": null, "yiyanghkust/finbert-tone": null}},
         {"test_set": "Kenpache eval, five languages (from the rival's own corpus, probably favours it)", "lang": "en, de, fr, es, ja", "n": 3897, "score": 0.8162,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.8678, "ProsusAI/finbert": null}},
-        {"test_set": "Financial PhraseBank, all agree (finbert was trained on it)", "lang": "en", "n": 2264, "score": 0.9574,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.9330, "ProsusAI/finbert": 0.9625}},
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.8678, "ProsusAI/finbert": null, "yiyanghkust/finbert-tone": null}},
+        {"test_set": "Financial PhraseBank, all agree (FinBERT (ProsusAI) was trained on it)", "lang": "en", "n": 2264, "score": 0.9574,
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.9330, "ProsusAI/finbert": 0.9625, "yiyanghkust/finbert-tone": 0.8971}},
         {"test_set": "Sentiments-FinBERT-PT-BR", "lang": "pt", "n": 503, "score": 0.7323,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.6935, "ProsusAI/finbert": null}},
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.6935, "ProsusAI/finbert": null, "yiyanghkust/finbert-tone": null}},
         {"test_set": "chABSA (only 15 neutral rows)", "lang": "ja", "n": 454, "score": 0.6794,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.6790, "ProsusAI/finbert": null}},
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.6790, "ProsusAI/finbert": null, "yiyanghkust/finbert-tone": null}},
         {"test_set": "Finance tweets (same source as our training data)", "lang": "en", "n": 2388, "score": 0.8409,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.7201, "ProsusAI/finbert": 0.6682}},
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.7201, "ProsusAI/finbert": 0.6682, "yiyanghkust/finbert-tone": 0.6612}},
         {"test_set": "SEntFiN headlines (same source as our training data)", "lang": "en", "n": 1417, "score": 0.8663,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.7650, "ProsusAI/finbert": 0.7235}}
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.7650, "ProsusAI/finbert": 0.7235, "yiyanghkust/finbert-tone": 0.7069}}
       ],
-      "caveat": "Loses to the larger Kenpache v2 on that model's own test set in all five languages, by 4.5 to 6.9 points of macro-F1, and to finbert on PhraseBank. The real-announcement set favours this model, because two of the three teachers that labelled its training data also labelled that set. Japanese has no real training text, and Italian and Dutch are tested only on that set."
+      "caveat": "Loses to the larger Kenpache v2 on that model's own test set in all five languages, by 4.5 to 6.9 points of macro-F1, and to FinBERT (ProsusAI) on PhraseBank. The real-announcement set favours this model, because two of the three teachers that labelled its training data also labelled that set. Japanese has no real training text, and Italian and Dutch are tested only on that set."
     },
     {
       "name": "multilingual-financial-sentiment-base",
@@ -63,25 +64,26 @@
       "metric": "Macro-F1",
       "rivals": [
         {"id": "Kenpache/finbert-multilingual-v2", "short": "Kenpache v2", "note": "Apache-2.0, fine-tuned from jhu-clsp/mmBERT-base, 307,532,547 parameters (the same size as this model), no Italian, Portuguese or Dutch"},
-        {"id": "ProsusAI/finbert", "short": "finbert", "note": "English only, CC BY-NC-SA 4.0 (not for commercial use)"}
+        {"id": "ProsusAI/finbert", "short": "FinBERT (ProsusAI)", "note": "English only, CC BY-NC-SA 4.0 (not for commercial use)"},
+        {"id": "yiyanghkust/finbert-tone", "short": "FinBERT-tone", "note": "English only, no licence on its Hub page (the authors' GitHub repository yya518/FinBERT, which links to it, is Apache-2.0, but neither page says that covers these weights; ask the authors before commercial use), fine-tuned on 10,000 hand-labelled sentences from analyst reports"}
       ],
       "scores": [
         {"test_set": "Real company announcements, seven languages (labelled by two of our three teachers, so it favours us)", "lang": "de, en, es, fr, it, nl, pt", "n": 5021, "score": 0.9471,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.8699, "ProsusAI/finbert": null}},
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.8699, "ProsusAI/finbert": null, "yiyanghkust/finbert-tone": null}},
         {"test_set": "Kenpache eval, five languages (from the rival's own corpus, probably favours it)", "lang": "en, de, fr, es, ja", "n": 3897, "score": 0.8390,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.8678, "ProsusAI/finbert": null}},
-        {"test_set": "Financial PhraseBank, all agree (finbert was trained on it)", "lang": "en", "n": 2264, "score": 0.9606,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.9330, "ProsusAI/finbert": 0.9625}},
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.8678, "ProsusAI/finbert": null, "yiyanghkust/finbert-tone": null}},
+        {"test_set": "Financial PhraseBank, all agree (FinBERT (ProsusAI) was trained on it)", "lang": "en", "n": 2264, "score": 0.9606,
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.9330, "ProsusAI/finbert": 0.9625, "yiyanghkust/finbert-tone": 0.8971}},
         {"test_set": "Sentiments-FinBERT-PT-BR", "lang": "pt", "n": 503, "score": 0.7339,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.6935, "ProsusAI/finbert": null}},
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.6935, "ProsusAI/finbert": null, "yiyanghkust/finbert-tone": null}},
         {"test_set": "chABSA (only 15 neutral rows)", "lang": "ja", "n": 454, "score": 0.6663,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.6790, "ProsusAI/finbert": null}},
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.6790, "ProsusAI/finbert": null, "yiyanghkust/finbert-tone": null}},
         {"test_set": "Finance tweets (same source as our training data)", "lang": "en", "n": 2388, "score": 0.8559,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.7201, "ProsusAI/finbert": 0.6682}},
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.7201, "ProsusAI/finbert": 0.6682, "yiyanghkust/finbert-tone": 0.6612}},
         {"test_set": "SEntFiN headlines (same source as our training data)", "lang": "en", "n": 1417, "score": 0.8913,
-         "rivals": {"Kenpache/finbert-multilingual-v2": 0.7650, "ProsusAI/finbert": 0.7235}}
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.7650, "ProsusAI/finbert": 0.7235, "yiyanghkust/finbert-tone": 0.7069}}
       ],
-      "caveat": "Loses to Kenpache v2, a model of the same size and base, on that model's own test set in all five languages, by 1.8 to 4.1 points of macro-F1; to finbert on PhraseBank; and to Kenpache v2 on chABSA. The real-announcement set favours this model, because two of the three teachers that labelled its training data also labelled that set. Japanese has no real training text, and Italian and Dutch are tested only on that set."
+      "caveat": "Loses to Kenpache v2, a model of the same size and base, on that model's own test set in all five languages, by 1.8 to 4.1 points of macro-F1; to FinBERT (ProsusAI) on PhraseBank; and to Kenpache v2 on chABSA. The real-announcement set favours this model, because two of the three teachers that labelled its training data also labelled that set. Japanese has no real training text, and Italian and Dutch are tested only on that set."
     }
   ]
 }

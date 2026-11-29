@@ -122,18 +122,18 @@
 </dl>
 <div class="table-wrap"><table class="scores">
 <caption>Macro-F1 on held-out test sets, all scored by us with the same script</caption>
-<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th><th scope="col" class="num">Kenpache v2</th><th scope="col" class="num">finbert</th></tr></thead>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th><th scope="col" class="num">Kenpache v2</th><th scope="col" class="num">FinBERT (ProsusAI)</th><th scope="col" class="num">FinBERT-tone</th></tr></thead>
 <tbody>
-<tr><th scope="row">Real company announcements, seven languages (labelled by two of our three teachers, so it favours us)<span class="meta">de, en, es, fr, it, nl, pt · n = 5,021</span></th><td class="num bar ours" style="--v:0.9268">0.9268</td><td class="num bar" style="--v:0.8699">0.8699</td><td class="num na">n/a</td></tr>
-<tr><th scope="row">Kenpache eval, five languages (from the rival&#x27;s own corpus, probably favours it)<span class="meta">en, de, fr, es, ja · n = 3,897</span></th><td class="num bar ours trail" style="--v:0.8162">0.8162</td><td class="num bar" style="--v:0.8678">0.8678</td><td class="num na">n/a</td></tr>
-<tr><th scope="row">Financial PhraseBank, all agree (finbert was trained on it)<span class="meta">en · n = 2,264</span></th><td class="num bar ours trail" style="--v:0.9574">0.9574</td><td class="num bar" style="--v:0.9330">0.9330</td><td class="num bar" style="--v:0.9625">0.9625</td></tr>
-<tr><th scope="row">Sentiments-FinBERT-PT-BR<span class="meta">pt · n = 503</span></th><td class="num bar ours" style="--v:0.7323">0.7323</td><td class="num bar" style="--v:0.6935">0.6935</td><td class="num na">n/a</td></tr>
-<tr><th scope="row">chABSA (only 15 neutral rows)<span class="meta">ja · n = 454</span></th><td class="num bar ours" style="--v:0.6794">0.6794</td><td class="num bar" style="--v:0.6790">0.6790</td><td class="num na">n/a</td></tr>
-<tr><th scope="row">Finance tweets (same source as our training data)<span class="meta">en · n = 2,388</span></th><td class="num bar ours" style="--v:0.8409">0.8409</td><td class="num bar" style="--v:0.7201">0.7201</td><td class="num bar" style="--v:0.6682">0.6682</td></tr>
-<tr><th scope="row">SEntFiN headlines (same source as our training data)<span class="meta">en · n = 1,417</span></th><td class="num bar ours" style="--v:0.8663">0.8663</td><td class="num bar" style="--v:0.7650">0.7650</td><td class="num bar" style="--v:0.7235">0.7235</td></tr>
+<tr><th scope="row">Real company announcements, seven languages (labelled by two of our three teachers, so it favours us)<span class="meta">de, en, es, fr, it, nl, pt · n = 5,021</span></th><td class="num bar ours" style="--v:0.9268">0.9268</td><td class="num bar" style="--v:0.8699">0.8699</td><td class="num na">n/a</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Kenpache eval, five languages (from the rival&#x27;s own corpus, probably favours it)<span class="meta">en, de, fr, es, ja · n = 3,897</span></th><td class="num bar ours trail" style="--v:0.8162">0.8162</td><td class="num bar" style="--v:0.8678">0.8678</td><td class="num na">n/a</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Financial PhraseBank, all agree (FinBERT (ProsusAI) was trained on it)<span class="meta">en · n = 2,264</span></th><td class="num bar ours trail" style="--v:0.9574">0.9574</td><td class="num bar" style="--v:0.9330">0.9330</td><td class="num bar" style="--v:0.9625">0.9625</td><td class="num bar" style="--v:0.8971">0.8971</td></tr>
+<tr><th scope="row">Sentiments-FinBERT-PT-BR<span class="meta">pt · n = 503</span></th><td class="num bar ours" style="--v:0.7323">0.7323</td><td class="num bar" style="--v:0.6935">0.6935</td><td class="num na">n/a</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">chABSA (only 15 neutral rows)<span class="meta">ja · n = 454</span></th><td class="num bar ours" style="--v:0.6794">0.6794</td><td class="num bar" style="--v:0.6790">0.6790</td><td class="num na">n/a</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Finance tweets (same source as our training data)<span class="meta">en · n = 2,388</span></th><td class="num bar ours" style="--v:0.8409">0.8409</td><td class="num bar" style="--v:0.7201">0.7201</td><td class="num bar" style="--v:0.6682">0.6682</td><td class="num bar" style="--v:0.6612">0.6612</td></tr>
+<tr><th scope="row">SEntFiN headlines (same source as our training data)<span class="meta">en · n = 1,417</span></th><td class="num bar ours" style="--v:0.8663">0.8663</td><td class="num bar" style="--v:0.7650">0.7650</td><td class="num bar" style="--v:0.7235">0.7235</td><td class="num bar" style="--v:0.7069">0.7069</td></tr>
 </tbody></table></div>
-<p class="small">Kenpache v2 is Kenpache/finbert-multilingual-v2: Apache-2.0, fine-tuned from jhu-clsp/mmBERT-base, 307,532,547 parameters (about 2.2 times ours), no Italian, Portuguese or Dutch; finbert is ProsusAI/finbert: English only, CC BY-NC-SA 4.0 (not for commercial use).</p>
-<p class="caveat"><strong>Caveat:</strong> Loses to the larger Kenpache v2 on that model&#x27;s own test set in all five languages, by 4.5 to 6.9 points of macro-F1, and to finbert on PhraseBank. The real-announcement set favours this model, because two of the three teachers that labelled its training data also labelled that set. Japanese has no real training text, and Italian and Dutch are tested only on that set.</p>
+<p class="small">Kenpache v2 is Kenpache/finbert-multilingual-v2: Apache-2.0, fine-tuned from jhu-clsp/mmBERT-base, 307,532,547 parameters (about 2.2 times ours), no Italian, Portuguese or Dutch; FinBERT (ProsusAI) is ProsusAI/finbert: English only, CC BY-NC-SA 4.0 (not for commercial use); FinBERT-tone is yiyanghkust/finbert-tone: English only, no licence on its Hub page (the authors&#x27; GitHub repository yya518/FinBERT, which links to it, is Apache-2.0, but neither page says that covers these weights; ask the authors before commercial use), fine-tuned on 10,000 hand-labelled sentences from analyst reports.</p>
+<p class="caveat"><strong>Caveat:</strong> Loses to the larger Kenpache v2 on that model&#x27;s own test set in all five languages, by 4.5 to 6.9 points of macro-F1, and to FinBERT (ProsusAI) on PhraseBank. The real-announcement set favours this model, because two of the three teachers that labelled its training data also labelled that set. Japanese has no real training text, and Italian and Dutch are tested only on that set.</p>
 <p class="links"><a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-small">Model page on Hugging Face</a> · questions go to its <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-small/discussions">Community tab</a></p>
 </article>
 <article class="model live" id="multilingual-financial-sentiment-base">
@@ -153,18 +153,18 @@
 </dl>
 <div class="table-wrap"><table class="scores">
 <caption>Macro-F1 on held-out test sets, all scored by us with the same script</caption>
-<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th><th scope="col" class="num">Kenpache v2</th><th scope="col" class="num">finbert</th></tr></thead>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th><th scope="col" class="num">Kenpache v2</th><th scope="col" class="num">FinBERT (ProsusAI)</th><th scope="col" class="num">FinBERT-tone</th></tr></thead>
 <tbody>
-<tr><th scope="row">Real company announcements, seven languages (labelled by two of our three teachers, so it favours us)<span class="meta">de, en, es, fr, it, nl, pt · n = 5,021</span></th><td class="num bar ours" style="--v:0.9471">0.9471</td><td class="num bar" style="--v:0.8699">0.8699</td><td class="num na">n/a</td></tr>
-<tr><th scope="row">Kenpache eval, five languages (from the rival&#x27;s own corpus, probably favours it)<span class="meta">en, de, fr, es, ja · n = 3,897</span></th><td class="num bar ours trail" style="--v:0.8390">0.8390</td><td class="num bar" style="--v:0.8678">0.8678</td><td class="num na">n/a</td></tr>
-<tr><th scope="row">Financial PhraseBank, all agree (finbert was trained on it)<span class="meta">en · n = 2,264</span></th><td class="num bar ours trail" style="--v:0.9606">0.9606</td><td class="num bar" style="--v:0.9330">0.9330</td><td class="num bar" style="--v:0.9625">0.9625</td></tr>
-<tr><th scope="row">Sentiments-FinBERT-PT-BR<span class="meta">pt · n = 503</span></th><td class="num bar ours" style="--v:0.7339">0.7339</td><td class="num bar" style="--v:0.6935">0.6935</td><td class="num na">n/a</td></tr>
-<tr><th scope="row">chABSA (only 15 neutral rows)<span class="meta">ja · n = 454</span></th><td class="num bar ours trail" style="--v:0.6663">0.6663</td><td class="num bar" style="--v:0.6790">0.6790</td><td class="num na">n/a</td></tr>
-<tr><th scope="row">Finance tweets (same source as our training data)<span class="meta">en · n = 2,388</span></th><td class="num bar ours" style="--v:0.8559">0.8559</td><td class="num bar" style="--v:0.7201">0.7201</td><td class="num bar" style="--v:0.6682">0.6682</td></tr>
-<tr><th scope="row">SEntFiN headlines (same source as our training data)<span class="meta">en · n = 1,417</span></th><td class="num bar ours" style="--v:0.8913">0.8913</td><td class="num bar" style="--v:0.7650">0.7650</td><td class="num bar" style="--v:0.7235">0.7235</td></tr>
+<tr><th scope="row">Real company announcements, seven languages (labelled by two of our three teachers, so it favours us)<span class="meta">de, en, es, fr, it, nl, pt · n = 5,021</span></th><td class="num bar ours" style="--v:0.9471">0.9471</td><td class="num bar" style="--v:0.8699">0.8699</td><td class="num na">n/a</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Kenpache eval, five languages (from the rival&#x27;s own corpus, probably favours it)<span class="meta">en, de, fr, es, ja · n = 3,897</span></th><td class="num bar ours trail" style="--v:0.8390">0.8390</td><td class="num bar" style="--v:0.8678">0.8678</td><td class="num na">n/a</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Financial PhraseBank, all agree (FinBERT (ProsusAI) was trained on it)<span class="meta">en · n = 2,264</span></th><td class="num bar ours trail" style="--v:0.9606">0.9606</td><td class="num bar" style="--v:0.9330">0.9330</td><td class="num bar" style="--v:0.9625">0.9625</td><td class="num bar" style="--v:0.8971">0.8971</td></tr>
+<tr><th scope="row">Sentiments-FinBERT-PT-BR<span class="meta">pt · n = 503</span></th><td class="num bar ours" style="--v:0.7339">0.7339</td><td class="num bar" style="--v:0.6935">0.6935</td><td class="num na">n/a</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">chABSA (only 15 neutral rows)<span class="meta">ja · n = 454</span></th><td class="num bar ours trail" style="--v:0.6663">0.6663</td><td class="num bar" style="--v:0.6790">0.6790</td><td class="num na">n/a</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Finance tweets (same source as our training data)<span class="meta">en · n = 2,388</span></th><td class="num bar ours" style="--v:0.8559">0.8559</td><td class="num bar" style="--v:0.7201">0.7201</td><td class="num bar" style="--v:0.6682">0.6682</td><td class="num bar" style="--v:0.6612">0.6612</td></tr>
+<tr><th scope="row">SEntFiN headlines (same source as our training data)<span class="meta">en · n = 1,417</span></th><td class="num bar ours" style="--v:0.8913">0.8913</td><td class="num bar" style="--v:0.7650">0.7650</td><td class="num bar" style="--v:0.7235">0.7235</td><td class="num bar" style="--v:0.7069">0.7069</td></tr>
 </tbody></table></div>
-<p class="small">Kenpache v2 is Kenpache/finbert-multilingual-v2: Apache-2.0, fine-tuned from jhu-clsp/mmBERT-base, 307,532,547 parameters (the same size as this model), no Italian, Portuguese or Dutch; finbert is ProsusAI/finbert: English only, CC BY-NC-SA 4.0 (not for commercial use).</p>
-<p class="caveat"><strong>Caveat:</strong> Loses to Kenpache v2, a model of the same size and base, on that model&#x27;s own test set in all five languages, by 1.8 to 4.1 points of macro-F1; to finbert on PhraseBank; and to Kenpache v2 on chABSA. The real-announcement set favours this model, because two of the three teachers that labelled its training data also labelled that set. Japanese has no real training text, and Italian and Dutch are tested only on that set.</p>
+<p class="small">Kenpache v2 is Kenpache/finbert-multilingual-v2: Apache-2.0, fine-tuned from jhu-clsp/mmBERT-base, 307,532,547 parameters (the same size as this model), no Italian, Portuguese or Dutch; FinBERT (ProsusAI) is ProsusAI/finbert: English only, CC BY-NC-SA 4.0 (not for commercial use); FinBERT-tone is yiyanghkust/finbert-tone: English only, no licence on its Hub page (the authors&#x27; GitHub repository yya518/FinBERT, which links to it, is Apache-2.0, but neither page says that covers these weights; ask the authors before commercial use), fine-tuned on 10,000 hand-labelled sentences from analyst reports.</p>
+<p class="caveat"><strong>Caveat:</strong> Loses to Kenpache v2, a model of the same size and base, on that model&#x27;s own test set in all five languages, by 1.8 to 4.1 points of macro-F1; to FinBERT (ProsusAI) on PhraseBank; and to Kenpache v2 on chABSA. The real-announcement set favours this model, because two of the three teachers that labelled its training data also labelled that set. Japanese has no real training text, and Italian and Dutch are tested only on that set.</p>
 <p class="links"><a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-base">Model page on Hugging Face</a> · questions go to its <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-base/discussions">Community tab</a></p>
 </article>
 <!-- models:end -->
@@ -179,9 +179,11 @@
     <div class="sec-main">
 <h2 id="comparison">Comparison with rivals, including where we lose</h2>
 <!-- All numbers in this section: data/release/v2/multilingual-financial-sentiment-small/README.md and data/release/v2/multilingual-financial-sentiment-base/README.md (published version 2.0 model cards: model-index, "Results" and "Where it loses") -->
-<p>Version 2.0 of both our models against two rivals, scored by us on the same rows with the same script. Macro-F1; accuracy is on the model cards for the <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-small">small</a> and the <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-base">base</a> model. Bold marks the best of the four.</p>
+<!-- FinBERT-tone numbers: data/finsent/runs/rivals/finbert-tone/eval-en.json and eval-real-en.json; its Hub licence field and labels: data/finsent/runs/rivals/finbert-tone/hub-meta.json; the GitHub licence: https://api.github.com/repos/yya518/FinBERT, read 2026-11-29 -->
+<p>Version 2.0 of both our models against three rivals, scored by us on the same rows with the same script. Macro-F1; accuracy is on the model cards for the <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-small">small</a> and the <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-base">base</a> model. Bold marks the best of the five.</p>
 <ul class="tight small">
-  <li><code>ProsusAI/finbert</code>: English only, CC BY-NC-SA 4.0, so not for commercial use.</li>
+  <li>FinBERT (ProsusAI), <code>ProsusAI/finbert</code>: English only, CC BY-NC-SA 4.0, so not for commercial use.</li>
+  <li>FinBERT-tone, <code>yiyanghkust/finbert-tone</code>: English only, no licence on its Hub page. The authors' GitHub repository <code>yya518/FinBERT</code>, which links to it, is Apache-2.0, but neither page says that licence covers these weights, so ask the authors before commercial use. Fine-tuned on 10,000 hand-labelled sentences from analyst reports.</li>
   <li><code>Kenpache/finbert-multilingual-v2</code>: Apache-2.0, fine-tuned from <code>jhu-clsp/mmBERT-base</code>, 307,532,547 parameters: the same size as our base model and about 2.2 times our small one. It does not cover Italian, Portuguese or Dutch; we scored it on them anyway.</li>
 </ul>
 
@@ -191,7 +193,8 @@
     <li><span class="key ours"></span>Base v2.0</li>
     <li><span class="key s"></span>Small v2.0</li>
     <li><span class="key k"></span>Kenpache v2</li>
-    <li><span class="key f"></span>finbert</li>
+    <li><span class="key f"></span>FinBERT (ProsusAI)</li>
+    <li><span class="key t"></span>FinBERT-tone</li>
     <li><span class="key line-a"></span>we lead</li>
     <li><span class="key line-b"></span>we trail</li>
     <li><span class="key line-c"></span>level</li>
@@ -199,62 +202,62 @@
   <div class="daxis" aria-hidden="true"><div class="ticks"><span style="left:0">0.60</span><span style="left:25%">0.70</span><span style="left:50%">0.80</span><span style="left:75%">0.90</span><span style="left:100%">1.00</span></div></div>
   <ul class="dot-rows">
     <li class="drow ahead" style="--r:0">
-      <div class="dlabel">Real company announcements (1), all seven<span class="meta">de, en, es, fr, it, nl, pt · n = 5,021</span><span class="sr">Small 0.9268, base 0.9471, Kenpache v2 0.8699, finbert n/a.</span></div>
+      <div class="dlabel">Real company announcements (1), all seven<span class="meta">de, en, es, fr, it, nl, pt · n = 5,021</span><span class="sr">Small 0.9268, base 0.9471, Kenpache v2 0.8699, FinBERT (ProsusAI) n/a, FinBERT-tone n/a.</span></div>
       <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8699;--b:.9471"></span><span class="pt ours" style="--v:.9471"><span class="val">0.9471</span></span><span class="pt s" style="--v:.9268"></span><span class="pt k" style="--v:.8699"><span class="val">0.8699</span></span></div>
       <p class="dverdict"><b>Ahead of Kenpache v2</b><span>set favours us (1)</span></p>
     </li>
     <li class="drow ahead" style="--r:1">
-      <div class="dlabel">Finance tweets (2)<span class="meta">en · n = 2,388</span><span class="sr">Small 0.8409, base 0.8559, Kenpache v2 0.7201, finbert 0.6682.</span></div>
-      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.7201;--b:.8559"></span><span class="pt ours" style="--v:.8559"><span class="val">0.8559</span></span><span class="pt s" style="--v:.8409"></span><span class="pt f" style="--v:.6682"></span><span class="pt k" style="--v:.7201"><span class="val">0.7201</span></span></div>
-      <p class="dverdict"><b>Ahead of both</b><span>set favours us (2)</span></p>
+      <div class="dlabel">Finance tweets (2)<span class="meta">en · n = 2,388</span><span class="sr">Small 0.8409, base 0.8559, Kenpache v2 0.7201, FinBERT (ProsusAI) 0.6682, FinBERT-tone 0.6612.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.7201;--b:.8559"></span><span class="pt ours" style="--v:.8559"><span class="val">0.8559</span></span><span class="pt s" style="--v:.8409"></span><span class="pt f" style="--v:.6682"></span><span class="pt t" style="--v:.6612"></span><span class="pt k" style="--v:.7201"><span class="val">0.7201</span></span></div>
+      <p class="dverdict"><b>Ahead of all three</b><span>set favours us (2)</span></p>
     </li>
     <li class="drow ahead" style="--r:2">
-      <div class="dlabel">SEntFiN headlines (2)<span class="meta">en · n = 1,417</span><span class="sr">Small 0.8663, base 0.8913, Kenpache v2 0.7650, finbert 0.7235.</span></div>
-      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.7650;--b:.8913"></span><span class="pt ours" style="--v:.8913"><span class="val">0.8913</span></span><span class="pt s" style="--v:.8663"></span><span class="pt f" style="--v:.7235"></span><span class="pt k" style="--v:.7650"><span class="val">0.7650</span></span></div>
-      <p class="dverdict"><b>Ahead of both</b><span>set favours us (2)</span></p>
+      <div class="dlabel">SEntFiN headlines (2)<span class="meta">en · n = 1,417</span><span class="sr">Small 0.8663, base 0.8913, Kenpache v2 0.7650, FinBERT (ProsusAI) 0.7235, FinBERT-tone 0.7069.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.7650;--b:.8913"></span><span class="pt ours" style="--v:.8913"><span class="val">0.8913</span></span><span class="pt s" style="--v:.8663"></span><span class="pt f" style="--v:.7235"></span><span class="pt t" style="--v:.7069"></span><span class="pt k" style="--v:.7650"><span class="val">0.7650</span></span></div>
+      <p class="dverdict"><b>Ahead of all three</b><span>set favours us (2)</span></p>
     </li>
     <li class="drow ahead" style="--r:3">
-      <div class="dlabel">Sentiments-FinBERT-PT-BR<span class="meta">pt · n = 503</span><span class="sr">Small 0.7323, base 0.7339, Kenpache v2 0.6935, finbert n/a.</span></div>
+      <div class="dlabel">Sentiments-FinBERT-PT-BR<span class="meta">pt · n = 503</span><span class="sr">Small 0.7323, base 0.7339, Kenpache v2 0.6935, FinBERT (ProsusAI) n/a, FinBERT-tone n/a.</span></div>
       <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.6935;--b:.7339"></span><span class="pt ours" style="--v:.7339"><span class="val">0.7339</span></span><span class="pt s" style="--v:.7323"></span><span class="pt k" style="--v:.6935"><span class="val">0.6935</span></span></div>
       <p class="dverdict"><b>Ahead of Kenpache v2</b><span>larger than seed noise</span></p>
     </li>
     <li class="drow behind" style="--r:4">
-      <div class="dlabel">Financial PhraseBank, all agree (3)<span class="meta">en · n = 2,264</span><span class="sr">Small 0.9574, base 0.9606, Kenpache v2 0.9330, finbert 0.9625.</span></div>
-      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.9606;--b:.9625"></span><span class="pt ours" style="--v:.9606"><span class="val">0.9606</span></span><span class="pt s" style="--v:.9574"></span><span class="pt f" style="--v:.9625"><span class="val">0.9625</span></span><span class="pt k" style="--v:.9330"></span></div>
-      <p class="dverdict"><b>Behind finbert</b><span>finbert trained on it (3)</span></p>
+      <div class="dlabel">Financial PhraseBank, all agree (3)<span class="meta">en · n = 2,264</span><span class="sr">Small 0.9574, base 0.9606, Kenpache v2 0.9330, FinBERT (ProsusAI) 0.9625, FinBERT-tone 0.8971.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.9606;--b:.9625"></span><span class="pt ours" style="--v:.9606"><span class="val">0.9606</span></span><span class="pt s" style="--v:.9574"></span><span class="pt f" style="--v:.9625"><span class="val">0.9625</span></span><span class="pt t" style="--v:.8971"></span><span class="pt k" style="--v:.9330"></span></div>
+      <p class="dverdict"><b>Behind FinBERT</b><span>ProsusAI&#x27;s, trained on it (3)</span></p>
     </li>
     <li class="drow behind" style="--r:5">
-      <div class="dlabel">Kenpache eval (4)<span class="meta">en · n = 780</span><span class="sr">Small 0.7974, base 0.8239, Kenpache v2 0.8420, finbert 0.7210.</span></div>
-      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8239;--b:.8420"></span><span class="pt ours" style="--v:.8239"><span class="val">0.8239</span></span><span class="pt s" style="--v:.7974"></span><span class="pt f" style="--v:.7210"></span><span class="pt k" style="--v:.8420"><span class="val">0.8420</span></span></div>
-      <p class="dverdict"><b>Behind Kenpache v2</b><span>ahead of finbert</span></p>
+      <div class="dlabel">Kenpache eval (4)<span class="meta">en · n = 780</span><span class="sr">Small 0.7974, base 0.8239, Kenpache v2 0.8420, FinBERT (ProsusAI) 0.7210, FinBERT-tone 0.7303.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8239;--b:.8420"></span><span class="pt ours" style="--v:.8239"><span class="val">0.8239</span></span><span class="pt s" style="--v:.7974"></span><span class="pt f" style="--v:.7210"></span><span class="pt t" style="--v:.7303"></span><span class="pt k" style="--v:.8420"><span class="val">0.8420</span></span></div>
+      <p class="dverdict"><b>Behind Kenpache v2</b><span>ahead of both FinBERTs</span></p>
     </li>
     <li class="drow behind" style="--r:6">
-      <div class="dlabel">Kenpache eval (4)<span class="meta">de · n = 650</span><span class="sr">Small 0.8091, base 0.8374, Kenpache v2 0.8779, finbert n/a.</span></div>
+      <div class="dlabel">Kenpache eval (4)<span class="meta">de · n = 650</span><span class="sr">Small 0.8091, base 0.8374, Kenpache v2 0.8779, FinBERT (ProsusAI) n/a, FinBERT-tone n/a.</span></div>
       <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8374;--b:.8779"></span><span class="pt ours" style="--v:.8374"><span class="val">0.8374</span></span><span class="pt s" style="--v:.8091"></span><span class="pt k" style="--v:.8779"><span class="val">0.8779</span></span></div>
-      <p class="dverdict"><b>Behind Kenpache v2</b><span>finbert n/a</span></p>
+      <p class="dverdict"><b>Behind Kenpache v2</b><span>FinBERTs: English only</span></p>
     </li>
     <li class="drow behind" style="--r:7">
-      <div class="dlabel">Kenpache eval (4)<span class="meta">fr · n = 499</span><span class="sr">Small 0.7851, base 0.8128, Kenpache v2 0.8311, finbert n/a.</span></div>
+      <div class="dlabel">Kenpache eval (4)<span class="meta">fr · n = 499</span><span class="sr">Small 0.7851, base 0.8128, Kenpache v2 0.8311, FinBERT (ProsusAI) n/a, FinBERT-tone n/a.</span></div>
       <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8128;--b:.8311"></span><span class="pt ours" style="--v:.8128"><span class="val">0.8128</span></span><span class="pt s" style="--v:.7851"></span><span class="pt k" style="--v:.8311"><span class="val">0.8311</span></span></div>
       <p class="dverdict"><b>Behind Kenpache v2</b><span>base gap about seed noise</span></p>
     </li>
     <li class="drow behind" style="--r:8">
-      <div class="dlabel">Kenpache eval (4)<span class="meta">es · n = 905</span><span class="sr">Small 0.8407, base 0.8580, Kenpache v2 0.8874, finbert n/a.</span></div>
+      <div class="dlabel">Kenpache eval (4)<span class="meta">es · n = 905</span><span class="sr">Small 0.8407, base 0.8580, Kenpache v2 0.8874, FinBERT (ProsusAI) n/a, FinBERT-tone n/a.</span></div>
       <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8580;--b:.8874"></span><span class="pt ours" style="--v:.8580"><span class="val">0.8580</span></span><span class="pt s" style="--v:.8407"></span><span class="pt k" style="--v:.8874"><span class="val">0.8874</span></span></div>
-      <p class="dverdict"><b>Behind Kenpache v2</b><span>finbert n/a</span></p>
+      <p class="dverdict"><b>Behind Kenpache v2</b><span>FinBERTs: English only</span></p>
     </li>
     <li class="drow behind" style="--r:9">
-      <div class="dlabel">Kenpache eval (4)<span class="meta">ja · n = 1,063</span><span class="sr">Small 0.8181, base 0.8376, Kenpache v2 0.8737, finbert n/a.</span></div>
+      <div class="dlabel">Kenpache eval (4)<span class="meta">ja · n = 1,063</span><span class="sr">Small 0.8181, base 0.8376, Kenpache v2 0.8737, FinBERT (ProsusAI) n/a, FinBERT-tone n/a.</span></div>
       <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8376;--b:.8737"></span><span class="pt ours" style="--v:.8376"><span class="val">0.8376</span></span><span class="pt s" style="--v:.8181"></span><span class="pt k" style="--v:.8737"><span class="val">0.8737</span></span></div>
-      <p class="dverdict"><b>Behind Kenpache v2</b><span>finbert n/a</span></p>
+      <p class="dverdict"><b>Behind Kenpache v2</b><span>FinBERTs: English only</span></p>
     </li>
     <li class="drow behind" style="--r:10">
-      <div class="dlabel">Kenpache eval (4), all five<span class="meta">n = 3,897</span><span class="sr">Small 0.8162, base 0.8390, Kenpache v2 0.8678, finbert n/a.</span></div>
+      <div class="dlabel">Kenpache eval (4), all five<span class="meta">n = 3,897</span><span class="sr">Small 0.8162, base 0.8390, Kenpache v2 0.8678, FinBERT (ProsusAI) n/a, FinBERT-tone n/a.</span></div>
       <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8390;--b:.8678"></span><span class="pt ours" style="--v:.8390"><span class="val">0.8390</span></span><span class="pt s" style="--v:.8162"></span><span class="pt k" style="--v:.8678"><span class="val">0.8678</span></span></div>
-      <p class="dverdict"><b>Behind Kenpache v2</b><span>finbert n/a</span></p>
+      <p class="dverdict"><b>Behind Kenpache v2</b><span>FinBERTs: English only</span></p>
     </li>
     <li class="drow noise" style="--r:11">
-      <div class="dlabel">chABSA (5)<span class="meta">ja · n = 454</span><span class="sr">Small 0.6794, base 0.6663, Kenpache v2 0.6790, finbert n/a.</span></div>
+      <div class="dlabel">chABSA (5)<span class="meta">ja · n = 454</span><span class="sr">Small 0.6794, base 0.6663, Kenpache v2 0.6790, FinBERT (ProsusAI) n/a, FinBERT-tone n/a.</span></div>
       <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.6790;--b:.6794"></span><span class="pt ours" style="--v:.6663"><span class="val">0.6663</span></span><span class="pt s" style="--v:.6794"></span><span class="pt k" style="--v:.6790"><span class="val">0.6790</span></span></div>
       <p class="dverdict"><b>Level at best</b><span>small level, base behind (5)</span></p>
     </li>
@@ -266,25 +269,39 @@
   </ul>
 </figure>
 
-<p class="table-key" aria-hidden="true"><span><span class="key-best"></span>best of the four</span><span><span class="key-trail">Red score</span>: our model trails a rival</span></p>
+<p class="table-key" aria-hidden="true"><span><span class="key-best"></span>best of the five</span><span><span class="key-trail">Red score</span>: our model trails a rival</span></p>
 <div class="table-wrap">
 <table class="compare">
 <caption>Macro-F1 on held-out test sets (none used for training or for picking the checkpoint)</caption>
-<thead><tr><th scope="col">Test set</th><th scope="col" class="num">Small v2.0</th><th scope="col" class="num">Base v2.0</th><th scope="col" class="num">finbert</th><th scope="col" class="num">Kenpache v2</th></tr></thead>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">Small v2.0</th><th scope="col" class="num">Base v2.0</th><th scope="col" class="num">FinBERT (ProsusAI)</th><th scope="col" class="num">FinBERT-tone</th><th scope="col" class="num">Kenpache v2</th></tr></thead>
 <tbody>
-<tr><th scope="row">Real company announcements (1), all seven<span class="meta">de, en, es, fr, it, nl, pt · n = 5,021</span></th><td class="num ours">0.9268</td><td class="num ours best">0.9471</td><td class="num">n/a</td><td class="num">0.8699</td></tr>
-<tr><th scope="row">Finance tweets (2)<span class="meta">en · n = 2,388</span></th><td class="num ours">0.8409</td><td class="num ours best">0.8559</td><td class="num">0.6682</td><td class="num">0.7201</td></tr>
-<tr><th scope="row">SEntFiN headlines (2)<span class="meta">en · n = 1,417</span></th><td class="num ours">0.8663</td><td class="num ours best">0.8913</td><td class="num">0.7235</td><td class="num">0.7650</td></tr>
-<tr><th scope="row">Sentiments-FinBERT-PT-BR<span class="meta">pt · n = 503</span></th><td class="num ours">0.7323</td><td class="num ours best">0.7339</td><td class="num">n/a</td><td class="num">0.6935</td></tr>
-<tr><th scope="row">Financial PhraseBank, all agree (3)<span class="meta">en · n = 2,264</span></th><td class="num ours trail">0.9574</td><td class="num ours trail">0.9606</td><td class="num best">0.9625</td><td class="num">0.9330</td></tr>
-<tr><th scope="row">Kenpache eval (4)<span class="meta">en · n = 780</span></th><td class="num ours trail">0.7974</td><td class="num ours trail">0.8239</td><td class="num">0.7210</td><td class="num best">0.8420</td></tr>
-<tr><th scope="row">Kenpache eval (4)<span class="meta">de · n = 650</span></th><td class="num ours trail">0.8091</td><td class="num ours trail">0.8374</td><td class="num">n/a</td><td class="num best">0.8779</td></tr>
-<tr><th scope="row">Kenpache eval (4)<span class="meta">fr · n = 499</span></th><td class="num ours trail">0.7851</td><td class="num ours trail">0.8128</td><td class="num">n/a</td><td class="num best">0.8311</td></tr>
-<tr><th scope="row">Kenpache eval (4)<span class="meta">es · n = 905</span></th><td class="num ours trail">0.8407</td><td class="num ours trail">0.8580</td><td class="num">n/a</td><td class="num best">0.8874</td></tr>
-<tr><th scope="row">Kenpache eval (4)<span class="meta">ja · n = 1,063</span></th><td class="num ours trail">0.8181</td><td class="num ours trail">0.8376</td><td class="num">n/a</td><td class="num best">0.8737</td></tr>
-<tr><th scope="row">Kenpache eval (4), all five<span class="meta">n = 3,897</span></th><td class="num ours trail">0.8162</td><td class="num ours trail">0.8390</td><td class="num">n/a</td><td class="num best">0.8678</td></tr>
-<tr><th scope="row">chABSA (5)<span class="meta">ja · n = 454</span></th><td class="num ours best">0.6794<span class="fn"> (5)</span></td><td class="num ours trail">0.6663</td><td class="num">n/a</td><td class="num">0.6790</td></tr>
-<tr><th scope="row">No human-labelled test set<span class="meta">it, nl</span></th><td class="num ours">only (1)</td><td class="num ours">only (1)</td><td class="num"></td><td class="num"></td></tr>
+<tr><th scope="row">Real company announcements (1), all seven<span class="meta">de, en, es, fr, it, nl, pt · n = 5,021</span></th><td class="num ours">0.9268</td><td class="num ours best">0.9471</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">0.8699</td></tr>
+<tr><th scope="row">Finance tweets (2)<span class="meta">en · n = 2,388</span></th><td class="num ours">0.8409</td><td class="num ours best">0.8559</td><td class="num">0.6682</td><td class="num">0.6612</td><td class="num">0.7201</td></tr>
+<tr><th scope="row">SEntFiN headlines (2)<span class="meta">en · n = 1,417</span></th><td class="num ours">0.8663</td><td class="num ours best">0.8913</td><td class="num">0.7235</td><td class="num">0.7069</td><td class="num">0.7650</td></tr>
+<tr><th scope="row">Sentiments-FinBERT-PT-BR<span class="meta">pt · n = 503</span></th><td class="num ours">0.7323</td><td class="num ours best">0.7339</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">0.6935</td></tr>
+<tr><th scope="row">Financial PhraseBank, all agree (3)<span class="meta">en · n = 2,264</span></th><td class="num ours trail">0.9574</td><td class="num ours trail">0.9606</td><td class="num best">0.9625</td><td class="num">0.8971</td><td class="num">0.9330</td></tr>
+<tr><th scope="row">Kenpache eval (4)<span class="meta">en · n = 780</span></th><td class="num ours trail">0.7974</td><td class="num ours trail">0.8239</td><td class="num">0.7210</td><td class="num">0.7303</td><td class="num best">0.8420</td></tr>
+<tr><th scope="row">Kenpache eval (4)<span class="meta">de · n = 650</span></th><td class="num ours trail">0.8091</td><td class="num ours trail">0.8374</td><td class="num">n/a</td><td class="num">n/a</td><td class="num best">0.8779</td></tr>
+<tr><th scope="row">Kenpache eval (4)<span class="meta">fr · n = 499</span></th><td class="num ours trail">0.7851</td><td class="num ours trail">0.8128</td><td class="num">n/a</td><td class="num">n/a</td><td class="num best">0.8311</td></tr>
+<tr><th scope="row">Kenpache eval (4)<span class="meta">es · n = 905</span></th><td class="num ours trail">0.8407</td><td class="num ours trail">0.8580</td><td class="num">n/a</td><td class="num">n/a</td><td class="num best">0.8874</td></tr>
+<tr><th scope="row">Kenpache eval (4)<span class="meta">ja · n = 1,063</span></th><td class="num ours trail">0.8181</td><td class="num ours trail">0.8376</td><td class="num">n/a</td><td class="num">n/a</td><td class="num best">0.8737</td></tr>
+<tr><th scope="row">Kenpache eval (4), all five<span class="meta">n = 3,897</span></th><td class="num ours trail">0.8162</td><td class="num ours trail">0.8390</td><td class="num">n/a</td><td class="num">n/a</td><td class="num best">0.8678</td></tr>
+<tr><th scope="row">chABSA (5)<span class="meta">ja · n = 454</span></th><td class="num ours best">0.6794<span class="fn"> (5)</span></td><td class="num ours trail">0.6663</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">0.6790</td></tr>
+<tr><th scope="row">No human-labelled test set<span class="meta">it, nl</span></th><td class="num ours">only (1)</td><td class="num ours">only (1)</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="table-wrap">
+<table class="compare">
+<caption>English test sets: macro-F1 on the English rows only, with both FinBERT models side by side</caption>
+<thead><tr><th scope="col">Test set (English rows)</th><th scope="col" class="num">Small v2.0</th><th scope="col" class="num">Base v2.0</th><th scope="col" class="num">FinBERT (ProsusAI)</th><th scope="col" class="num">FinBERT-tone</th><th scope="col" class="num">Kenpache v2</th></tr></thead>
+<tbody>
+<tr><th scope="row">Real company announcements (1)<span class="meta">en · n = 844</span></th><td class="num ours">0.9251</td><td class="num ours best">0.9450</td><td class="num">0.8060</td><td class="num">0.7539</td><td class="num">0.8465</td></tr>
+<tr><th scope="row">Kenpache eval (4)<span class="meta">en · n = 780</span></th><td class="num ours trail">0.7974</td><td class="num ours trail">0.8239</td><td class="num">0.7210</td><td class="num">0.7303</td><td class="num best">0.8420</td></tr>
+<tr><th scope="row">Financial PhraseBank, all agree (3)<span class="meta">en · n = 2,264</span></th><td class="num ours trail">0.9574</td><td class="num ours trail">0.9606</td><td class="num best">0.9625</td><td class="num">0.8971</td><td class="num">0.9330</td></tr>
+<tr><th scope="row">Finance tweets (2)<span class="meta">en · n = 2,388</span></th><td class="num ours">0.8409</td><td class="num ours best">0.8559</td><td class="num">0.6682</td><td class="num">0.6612</td><td class="num">0.7201</td></tr>
+<tr><th scope="row">SEntFiN headlines (2)<span class="meta">en · n = 1,417</span></th><td class="num ours">0.8663</td><td class="num ours best">0.8913</td><td class="num">0.7235</td><td class="num">0.7069</td><td class="num">0.7650</td></tr>
 </tbody>
 </table>
 </div>
@@ -292,14 +309,14 @@
 <ol class="notes">
   <li>The real-announcement set comes from held-out documents in seven languages. Its labels come from two open-weight models, Qwen3.6-35B-A3B and Gemma-4-31B, which are two of the three teachers whose averaged labels trained our models, so it favours us. Read it as how closely our models follow their open teachers on new documents, not as an independent test. For Italian and Dutch it is the only test.</li>
   <li>Same source as our training data: different rows of the two datasets we trained on. These sets favour us. Exact copies were removed before training; 56 of the 2,388 tweets and 41 of the 1,417 headlines still have a training row that is at least 90% the same.</li>
-  <li>finbert was trained on Financial PhraseBank, so its score there is not held out. We never trained on it.</li>
+  <li>FinBERT (ProsusAI) was trained on Financial PhraseBank, so its score there is not held out. We never trained on it. FinBERT-tone's card says it was fine-tuned on sentences from analyst reports; it names none of these test sets.</li>
   <li>Published by the creator of Kenpache v2 as the held-out test set of their own corpus. That model's card lists no training data; if it was trained on other rows of the same corpus, this set favours it.</li>
   <li>chABSA has only 15 neutral rows out of 454, so its macro-F1 swings with a handful of sentences. On accuracy Kenpache v2 is ahead (0.9075 against 0.8987 for the small model and 0.8899 for the base model). Both version 2.0 models score below the small model's version 1.0 there (0.7189).</li>
 </ol>
 
 <div class="verdicts">
-  <div class="loses"><p><span class="lose">Where we lose:</span> to Kenpache v2 on its own test set in all five languages: the small model by 4.5 to 6.9 points of macro-F1, the base model, which has the same size and base model as Kenpache v2, by 1.8 to 4.1 points. That set probably favours Kenpache v2 (4), but we cannot show how much. To finbert on Financial PhraseBank, by 0.5 points (small) and 0.2 points (base); finbert was trained on it (3). On chABSA the base model is below Kenpache v2 and the small model level with it, and Kenpache v2 is ahead of both on accuracy (5). Italian and Dutch still have no human-labelled test set.</p></div>
-  <div class="wins"><p><strong>Where we win:</strong> on the Portuguese PT-BR set, ahead of Kenpache v2 by 3.9 points (small) and 4.0 points (base), more than the seed-to-seed spread. On PhraseBank, ahead of Kenpache v2. On real company announcements in seven languages, and on the tweet and headline sets, ahead of every rival we scored; but all three of those sets favour us (1, 2).</p></div>
+  <div class="loses"><p><span class="lose">Where we lose:</span> to Kenpache v2 on its own test set in all five languages: the small model by 4.5 to 6.9 points of macro-F1, the base model, which has the same size and base model as Kenpache v2, by 1.8 to 4.1 points. That set probably favours Kenpache v2 (4), but we cannot show how much. To FinBERT (ProsusAI) on Financial PhraseBank, by 0.5 points (small) and 0.2 points (base); it was trained on that set (3). On chABSA the base model is below Kenpache v2 and the small model level with it, and Kenpache v2 is ahead of both on accuracy (5). Italian and Dutch still have no human-labelled test set.</p></div>
+  <div class="wins"><p><strong>Where we win:</strong> on the Portuguese PT-BR set, ahead of Kenpache v2 by 3.9 points (small) and 4.0 points (base), more than the seed-to-seed spread. On PhraseBank, ahead of Kenpache v2. On real company announcements in seven languages, and on the tweet and headline sets, ahead of every rival we scored; but all three of those sets favour us (1, 2). Ahead of FinBERT-tone on all five English test sets, by 6.0 to 18.0 points (small) and 6.3 to 19.5 points (base); the smallest gaps are on PhraseBank, the largest on the sets that favour us.</p></div>
 </div>
 <p>Version 1.0 of the small model is still available under the git tag <code>v1.0</code>; the small model's card shows its scores beside version 2.0.</p>
     </div>
