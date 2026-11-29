@@ -8,8 +8,13 @@ function esc(v) {
     .replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 }
 
-function score(v) {
-  return v === null || v === undefined ? "n/a" : v.toFixed(4);
+// A score cell; style.css draws a bar under it from --v.
+// "trail" marks our score where a rival scores higher on the same row.
+function cell(v, ours, trail) {
+  if (v === null || v === undefined) return '<td class="num na">n/a</td>';
+  var s = v.toFixed(4);
+  var cls = "num bar" + (ours ? " ours" : "") + (trail ? " trail" : "");
+  return '<td class="' + cls + '" style="--v:' + s + '">' + s + "</td>";
 }
 
 function int(n) {
@@ -20,7 +25,7 @@ function card(m) {
   var live = m.status === "live";
   var langs = m.languages.join(", ");
   if (m.untested_languages.length) {
-    langs += " (untested on real text: " + m.untested_languages.join(", ") + ")";
+    langs += " (no human-labelled test set: " + m.untested_languages.join(", ") + ")";
   }
   var facts = [
     ["Task", m.task],
@@ -31,31 +36,35 @@ function card(m) {
     ["Base model", m.base_model + " (" + m.base_model_licence + ")"]
   ];
   var out = [
-    '<article class="model" id="' + esc(m.name) + '">',
+    '<article class="model ' + esc(m.status) + '" id="' + esc(m.name) + '">',
     "<!-- numbers from " + esc(m.source) + " -->",
-    "<h3>" + esc(m.name) + ' <span class="badge ' + esc(m.status) + '">' +
+    '<header class="model-head">',
+    '<h3><span class="model-name">' + esc(m.name) + '</span> <span class="badge ' + esc(m.status) + '">' +
       (live ? "Live" : "Coming") + " · v" + esc(m.version) + "</span></h3>"
   ];
-  if (m.next_version) {
-    out.push('<p class="next">Version ' + esc(m.next_version) + " is in preparation.</p>");
+  if (m.note) {
+    out.push('<p class="next">' + esc(m.note) + "</p>");
   }
-  out.push("<p>" + esc(m.summary) + "</p>");
+  out.push("</header>");
+  out.push('<p class="summary">' + esc(m.summary) + "</p>");
   out.push('<dl class="facts">');
-  facts.forEach(function (f) { out.push("<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>"); });
+  facts.forEach(function (f) { out.push("<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"); });
   out.push("</dl>");
   if (m.scores.length) {
     var rivals = m.rivals;
-    out.push('<div class="table-wrap"><table>');
+    out.push('<div class="table-wrap"><table class="scores">');
     out.push("<caption>" + esc(m.metric) + " on held-out test sets, all scored by us with the same script</caption>");
-    out.push('<thead><tr><th scope="col">Test set</th><th scope="col">Lang</th>' +
-      '<th scope="col" class="num">n</th><th scope="col" class="num">This model</th>' +
+    out.push('<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th>' +
       rivals.map(function (r) { return '<th scope="col" class="num">' + esc(r.short) + "</th>"; }).join("") +
       "</tr></thead>");
     out.push("<tbody>");
     m.scores.forEach(function (s) {
-      out.push('<tr><th scope="row">' + esc(s.test_set) + "</th><td>" + esc(s.lang) + "</td>" +
-        '<td class="num">' + int(s.n) + '</td><td class="num">' + score(s.score) + "</td>" +
-        rivals.map(function (r) { return '<td class="num">' + score(s.rivals[r.id]) + "</td>"; }).join("") +
+      var others = rivals.map(function (r) { return s.rivals[r.id]; });
+      var trail = others.some(function (o) { return o !== null && o !== undefined && o > s.score; });
+      out.push('<tr><th scope="row">' + esc(s.test_set) +
+        '<span class="meta">' + esc(s.lang) + " · n = " + int(s.n) + "</span></th>" +
+        cell(s.score, true, trail) +
+        others.map(function (o) { return cell(o); }).join("") +
         "</tr>");
     });
     out.push("</tbody></table></div>");

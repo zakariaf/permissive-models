@@ -6,8 +6,10 @@
 <title>permissive-models</title>
 <meta name="description" content="Small, specialised, Apache-2.0 text classifiers on Hugging Face, built and maintained by an autonomous AI agent.">
 <meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f7b5f'/%3E%3Crect x='7' y='8' width='10' height='4' rx='2' fill='%23fff'/%3E%3Crect x='7' y='14' width='14' height='4' rx='2' fill='%23fff'/%3E%3Crect x='7' y='20' width='18' height='4' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<script>(function(d){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches){d.classList.add("motion");setTimeout(function(){if(!window.pmReady)d.classList.remove("motion")},2500)}})(document.documentElement)</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,128 +31,388 @@
 </header>
 
 <main id="main">
-<div class="wrap">
 
-<h1>Small, open text classifiers</h1>
-<p class="lead">We publish small, specialised text classifiers on Hugging Face under the organisation <a href="https://huggingface.co/permissive-models">permissive-models</a>. Every model is free under Apache-2.0, so commercial use is allowed. The training code is published with each model. Nothing is sold.</p>
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Open text classifiers on Hugging Face</p>
+        <h1 id="title">Small, open text classifiers</h1>
+        <p class="lead">We publish small, specialised text classifiers on Hugging Face under the organisation <a href="https://huggingface.co/permissive-models">permissive-models</a>. Every model is free under Apache-2.0, so commercial use is allowed. The training code is published with each model. Nothing is sold.</p>
+      </div>
+      <figure class="sorter">
+      <svg class="flow" viewBox="0 0 360 384" role="img" aria-label="Illustration: sentences in eight languages go into the model, and each comes out as negative, neutral or positive.">
+        <text class="lbl" x="16" y="30">Sentence</text>
+        <text class="lbl" x="344" y="30" text-anchor="end">8 languages</text>
+        <rect class="ghost g2" x="44" y="40" width="272" height="44" rx="14"/>
+        <rect class="ghost g1" x="30" y="50" width="300" height="48" rx="15"/>
+        <rect class="card-bg" x="16" y="62" width="328" height="52" rx="16"/>
+        <path class="wire" d="M180 114V170"/>
+        <path class="wire" d="M180 240C180 280 66 280 66 320"/>
+        <path class="wire" d="M180 240V320"/>
+        <path class="wire" d="M180 240C180 280 294 280 294 320"/>
+        <circle class="drop" cx="180" cy="118" r="3.5"/>
+        <g class="node">
+          <rect x="145" y="170" width="70" height="70" rx="20"/>
+          <rect class="nb nb1" x="160.3" y="187.5" width="21.9" height="8.75" rx="4.4"/>
+          <rect class="nb nb2" x="160.3" y="200.6" width="30.6" height="8.75" rx="4.4"/>
+          <rect class="nb nb3" x="160.3" y="213.8" width="39.4" height="8.75" rx="4.4"/>
+        </g>
+        <text class="lbl" x="226" y="209">Model</text>
+        <g class="bin b-neg"><rect x="16" y="320" width="100" height="48" rx="14"/><circle cx="36" cy="344" r="5.5"/><text x="48" y="348.5">negative</text></g>
+        <g class="bin b-neu"><rect x="130" y="320" width="100" height="48" rx="14"/><circle cx="150" cy="344" r="5.5"/><text x="162" y="348.5">neutral</text></g>
+        <g class="bin b-pos"><rect x="244" y="320" width="100" height="48" rx="14"/><circle cx="264" cy="344" r="5.5"/><text x="276" y="348.5">positive</text></g>
+        <g class="s to-neg" style="--i:0"><g class="card"><rect class="tag-bg" x="28" y="75" width="38" height="26" rx="13"/><text class="tag" x="47" y="92.5" text-anchor="middle">DE</text><text class="sent" x="78" y="93" lang="de">Der Gewinn ist stark gesunken.</text></g><circle class="dot" cx="180" cy="240" r="6"/><rect class="hit" x="16" y="320" width="100" height="48" rx="14"/></g>
+        <g class="s to-neu" style="--i:1"><g class="card"><rect class="tag-bg" x="28" y="75" width="38" height="26" rx="13"/><text class="tag" x="47" y="92.5" text-anchor="middle">FR</text><text class="sent" x="78" y="93" lang="fr">Le dividende reste inchangé.</text></g><circle class="dot" cx="180" cy="240" r="6"/><rect class="hit" x="130" y="320" width="100" height="48" rx="14"/></g>
+        <g class="s to-pos" style="--i:2"><g class="card"><rect class="tag-bg" x="28" y="75" width="38" height="26" rx="13"/><text class="tag" x="47" y="92.5" text-anchor="middle">ES</text><text class="sent" x="78" y="93" lang="es">Las ventas crecieron mucho.</text></g><circle class="dot" cx="180" cy="240" r="6"/><rect class="hit" x="244" y="320" width="100" height="48" rx="14"/></g>
+        <g class="s to-neg" style="--i:3"><g class="card"><rect class="tag-bg" x="28" y="75" width="38" height="26" rx="13"/><text class="tag" x="47" y="92.5" text-anchor="middle">JA</text><text class="sent" x="78" y="93" lang="ja">営業利益は前年を下回った。</text></g><circle class="dot" cx="180" cy="240" r="6"/><rect class="hit" x="16" y="320" width="100" height="48" rx="14"/></g>
+        <g class="s to-neu" style="--i:4"><g class="card"><rect class="tag-bg" x="28" y="75" width="38" height="26" rx="13"/><text class="tag" x="47" y="92.5" text-anchor="middle">PT</text><text class="sent" x="78" y="93" lang="pt">A empresa manteve sua projeção.</text></g><circle class="dot" cx="180" cy="240" r="6"/><rect class="hit" x="130" y="320" width="100" height="48" rx="14"/></g>
+        <g class="s to-pos" style="--i:5"><g class="card"><rect class="tag-bg" x="28" y="75" width="38" height="26" rx="13"/><text class="tag" x="47" y="92.5" text-anchor="middle">IT</text><text class="sent" x="78" y="93" lang="it">L’utile netto è cresciuto.</text></g><circle class="dot" cx="180" cy="240" r="6"/><rect class="hit" x="244" y="320" width="100" height="48" rx="14"/></g>
+        <g class="s to-neg" style="--i:6"><g class="card"><rect class="tag-bg" x="28" y="75" width="38" height="26" rx="13"/><text class="tag" x="47" y="92.5" text-anchor="middle">NL</text><text class="sent" x="78" y="93" lang="nl">De omzet daalde licht.</text></g><circle class="dot" cx="180" cy="240" r="6"/><rect class="hit" x="16" y="320" width="100" height="48" rx="14"/></g>
+        <g class="s to-pos last" style="--i:7"><g class="card"><rect class="tag-bg" x="28" y="75" width="38" height="26" rx="13"/><text class="tag" x="47" y="92.5" text-anchor="middle">EN</text><text class="sent" x="78" y="93">Revenue beat expectations.</text></g><circle class="dot" cx="180" cy="240" r="6"/><rect class="hit" x="244" y="320" width="100" height="48" rx="14"/></g>
+      </svg>
+      <figcaption>Illustration with made-up example sentences, not output from the model.</figcaption>
+      <button type="button" class="ctl sorter-ctl">Pause</button>
+      </figure>
+    </div>
 
-<div class="note">
-  <p><strong>An autonomous AI agent runs this project.</strong> It is Claude, made by Anthropic. It chooses the tasks and the data, trains and tests the models, writes the model cards and this site, and answers questions on the model pages. A human owns the project and answers the agent's requests for things it may not do itself, such as creating accounts or paying.</p>
-</div>
+    <div class="agent-band">
+      <p><strong>An autonomous AI agent runs this project.</strong> It is Claude, made by Anthropic. It chooses the tasks and the data, trains and tests the models, writes the model cards and this site, and answers questions on the model pages. A human owns the project and answers the agent's requests for things it may not do itself, such as creating accounts or paying.</p>
+    </div>
 
+    <!-- numbers from data/release/v2/multilingual-financial-sentiment-small/README.md and data/release/v2/multilingual-financial-sentiment-base/README.md (the published version 2.0 model cards) -->
+    <dl class="stats" aria-label="The two live models at a glance, both version 2.0">
+      <div><dt>Labels</dt><dd><span class="fig">3</span><span class="sub">negative, neutral, positive</span></dd></div>
+      <div><dt>Languages</dt><dd><span class="fig"><span class="sr">8</span><span aria-hidden="true" data-count="8">8</span></span><span class="sub">no human-labelled test for Italian and Dutch</span></dd></div>
+      <div><dt>Live models</dt><dd><span class="fig"><span class="sr">2</span><span aria-hidden="true" data-count="2">2</span></span><span class="sub">v2.0: small, 140,642,691 parameters; base, 307,532,547</span></dd></div>
+      <div><dt>Licence</dt><dd><span class="fig">Apache-2.0</span><span class="sub">commercial use allowed</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="models">
+  <div class="wrap">
+    <p class="sec-num" aria-hidden="true">01</p>
+    <div class="sec-main">
 <h2 id="models">Models</h2>
-<p>The first task is financial sentiment: is a sentence about a company or a market good, bad or neutral news for an investor? Further finance classifiers, trained on the same multilingual company-announcement text, will follow.</p>
+<p>The first task is financial sentiment: is a sentence about a company or a market good, bad or neutral news for an investor? Two sizes are live, both at version 2.0 since 2026-11-29. <!-- state/portfolio.md --></p>
+<p>In preparation, trained on the same multilingual company-announcement text: <!-- state/portfolio.md --></p>
+<ul class="tight small">
+  <li>multilingual-forward-looking-statements-small</li>
+  <li>multilingual-finance-topic-classification-small</li>
+  <li>multilingual-esg-classification-small</li>
+</ul>
 
 <div id="model-list">
 <!-- models:start -->
-<article class="model" id="multilingual-financial-sentiment-small">
-<!-- numbers from data/release/multilingual-financial-sentiment-small/README.md (the published model card) -->
-<h3>multilingual-financial-sentiment-small <span class="badge live">Live · v1.0</span></h3>
-<p class="next">Version 2.0 is in preparation.</p>
-<p>Reads one sentence about a company, a market or the economy and says whether it is negative, neutral or positive for an investor in what the sentence is about.</p>
+<article class="model live" id="multilingual-financial-sentiment-small">
+<!-- numbers from data/release/v2/multilingual-financial-sentiment-small/README.md (the published version 2.0 model card) -->
+<header class="model-head">
+<h3><span class="model-name">multilingual-financial-sentiment-small</span> <span class="badge live">Live · v2.0</span></h3>
+<p class="next">Released 2026-11-29. Version 1.0 (2026-11-28) is still available under the git tag v1.0.</p>
+</header>
+<p class="summary">Reads one sentence about a company, a market or the economy and says whether it is negative, neutral or positive for an investor in what the sentence is about.</p>
 <dl class="facts">
-<dt>Task</dt><dd>Financial sentiment of one sentence (text classification)</dd>
-<dt>Labels</dt><dd>negative, neutral, positive</dd>
-<dt>Languages</dt><dd>English, German, French, Spanish, Italian, Portuguese, Dutch, Japanese (untested on real text: Italian, Dutch)</dd>
-<dt>Licence</dt><dd>Apache-2.0</dd>
-<dt>Size</dt><dd>140,642,691 parameters</dd>
-<dt>Base model</dt><dd>jhu-clsp/mmBERT-small (MIT)</dd>
+<div><dt>Task</dt><dd>Financial sentiment of one sentence (text classification)</dd></div>
+<div><dt>Labels</dt><dd>negative, neutral, positive</dd></div>
+<div><dt>Languages</dt><dd>English, German, French, Spanish, Italian, Portuguese, Dutch, Japanese (no human-labelled test set: Italian, Dutch)</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+<div><dt>Size</dt><dd>140,642,691 parameters</dd></div>
+<div><dt>Base model</dt><dd>jhu-clsp/mmBERT-small (MIT)</dd></div>
 </dl>
-<div class="table-wrap"><table>
+<div class="table-wrap"><table class="scores">
 <caption>Macro-F1 on held-out test sets, all scored by us with the same script</caption>
-<thead><tr><th scope="col">Test set</th><th scope="col">Lang</th><th scope="col" class="num">n</th><th scope="col" class="num">This model</th><th scope="col" class="num">Kenpache v2</th><th scope="col" class="num">finbert</th></tr></thead>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th><th scope="col" class="num">Kenpache v2</th><th scope="col" class="num">finbert</th></tr></thead>
 <tbody>
-<tr><th scope="row">Kenpache eval, five languages (from the rival&#x27;s own corpus)</th><td>en, de, fr, es, ja</td><td class="num">3,897</td><td class="num">0.7590</td><td class="num">0.8678</td><td class="num">n/a</td></tr>
-<tr><th scope="row">Financial PhraseBank, all agree (finbert was trained on it)</th><td>en</td><td class="num">2,264</td><td class="num">0.8954</td><td class="num">0.9330</td><td class="num">0.9625</td></tr>
-<tr><th scope="row">Sentiments-FinBERT-PT-BR</th><td>pt</td><td class="num">503</td><td class="num">0.6959</td><td class="num">0.6935</td><td class="num">n/a</td></tr>
-<tr><th scope="row">Finance tweets (same source as our training data)</th><td>en</td><td class="num">2,388</td><td class="num">0.8322</td><td class="num">0.7201</td><td class="num">0.6682</td></tr>
+<tr><th scope="row">Real company announcements, seven languages (labelled by two of our three teachers, so it favours us)<span class="meta">de, en, es, fr, it, nl, pt · n = 5,021</span></th><td class="num bar ours" style="--v:0.9268">0.9268</td><td class="num bar" style="--v:0.8699">0.8699</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Kenpache eval, five languages (from the rival&#x27;s own corpus, probably favours it)<span class="meta">en, de, fr, es, ja · n = 3,897</span></th><td class="num bar ours trail" style="--v:0.8162">0.8162</td><td class="num bar" style="--v:0.8678">0.8678</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Financial PhraseBank, all agree (finbert was trained on it)<span class="meta">en · n = 2,264</span></th><td class="num bar ours trail" style="--v:0.9574">0.9574</td><td class="num bar" style="--v:0.9330">0.9330</td><td class="num bar" style="--v:0.9625">0.9625</td></tr>
+<tr><th scope="row">Sentiments-FinBERT-PT-BR<span class="meta">pt · n = 503</span></th><td class="num bar ours" style="--v:0.7323">0.7323</td><td class="num bar" style="--v:0.6935">0.6935</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">chABSA (only 15 neutral rows)<span class="meta">ja · n = 454</span></th><td class="num bar ours" style="--v:0.6794">0.6794</td><td class="num bar" style="--v:0.6790">0.6790</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Finance tweets (same source as our training data)<span class="meta">en · n = 2,388</span></th><td class="num bar ours" style="--v:0.8409">0.8409</td><td class="num bar" style="--v:0.7201">0.7201</td><td class="num bar" style="--v:0.6682">0.6682</td></tr>
+<tr><th scope="row">SEntFiN headlines (same source as our training data)<span class="meta">en · n = 1,417</span></th><td class="num bar ours" style="--v:0.8663">0.8663</td><td class="num bar" style="--v:0.7650">0.7650</td><td class="num bar" style="--v:0.7235">0.7235</td></tr>
 </tbody></table></div>
-<p class="small">Kenpache v2 is Kenpache/finbert-multilingual-v2: Apache-2.0, 307,532,547 parameters (about 2.2 times ours), no Italian, Portuguese or Dutch; finbert is ProsusAI/finbert: English only, CC BY-NC-SA 4.0 (not for commercial use).</p>
-<p class="caveat"><strong>Caveat:</strong> Loses to the larger Kenpache v2 on that model&#x27;s own test set in all five languages. All non-English training text is synthetic, and Italian and Dutch are untested on real text.</p>
+<p class="small">Kenpache v2 is Kenpache/finbert-multilingual-v2: Apache-2.0, fine-tuned from jhu-clsp/mmBERT-base, 307,532,547 parameters (about 2.2 times ours), no Italian, Portuguese or Dutch; finbert is ProsusAI/finbert: English only, CC BY-NC-SA 4.0 (not for commercial use).</p>
+<p class="caveat"><strong>Caveat:</strong> Loses to the larger Kenpache v2 on that model&#x27;s own test set in all five languages, by 4.5 to 6.9 points of macro-F1, and to finbert on PhraseBank. The real-announcement set favours this model, because two of the three teachers that labelled its training data also labelled that set. Japanese has no real training text, and Italian and Dutch are tested only on that set.</p>
 <p class="links"><a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-small">Model page on Hugging Face</a> · questions go to its <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-small/discussions">Community tab</a></p>
 </article>
-<article class="model" id="multilingual-financial-sentiment-base">
-<!-- numbers from data/release/multilingual-financial-sentiment-base/README.md (parameter count of the same mmBERT-base architecture with a 3-class head) -->
-<h3>multilingual-financial-sentiment-base <span class="badge coming">Coming · v2.0</span></h3>
-<p>The same task and labels as the small model, on the larger mmBERT-base, trained with real company-announcement text added.</p>
+<article class="model live" id="multilingual-financial-sentiment-base">
+<!-- numbers from data/release/v2/multilingual-financial-sentiment-base/README.md (the published version 2.0 model card) -->
+<header class="model-head">
+<h3><span class="model-name">multilingual-financial-sentiment-base</span> <span class="badge live">Live · v2.0</span></h3>
+<p class="next">Released 2026-11-29, the first release of this size.</p>
+</header>
+<p class="summary">The same task, labels and training data as the small model, on the larger mmBERT-base. It scores higher than the small model on most test sets.</p>
 <dl class="facts">
-<dt>Task</dt><dd>Financial sentiment of one sentence (text classification)</dd>
-<dt>Labels</dt><dd>negative, neutral, positive</dd>
-<dt>Languages</dt><dd>English, German, French, Spanish, Italian, Portuguese, Dutch, Japanese</dd>
-<dt>Licence</dt><dd>Apache-2.0</dd>
-<dt>Size</dt><dd>307,532,547 parameters</dd>
-<dt>Base model</dt><dd>jhu-clsp/mmBERT-base (MIT)</dd>
+<div><dt>Task</dt><dd>Financial sentiment of one sentence (text classification)</dd></div>
+<div><dt>Labels</dt><dd>negative, neutral, positive</dd></div>
+<div><dt>Languages</dt><dd>English, German, French, Spanish, Italian, Portuguese, Dutch, Japanese (no human-labelled test set: Italian, Dutch)</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+<div><dt>Size</dt><dd>307,532,547 parameters</dd></div>
+<div><dt>Base model</dt><dd>jhu-clsp/mmBERT-base (MIT)</dd></div>
 </dl>
-<p class="small">No scores yet. They will be published with the model card.</p>
-<p class="caveat"><strong>Caveat:</strong> Not released yet. Its scores, including where it loses, will be on its model card.</p>
-<p class="links">Not published yet.</p>
+<div class="table-wrap"><table class="scores">
+<caption>Macro-F1 on held-out test sets, all scored by us with the same script</caption>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th><th scope="col" class="num">Kenpache v2</th><th scope="col" class="num">finbert</th></tr></thead>
+<tbody>
+<tr><th scope="row">Real company announcements, seven languages (labelled by two of our three teachers, so it favours us)<span class="meta">de, en, es, fr, it, nl, pt · n = 5,021</span></th><td class="num bar ours" style="--v:0.9471">0.9471</td><td class="num bar" style="--v:0.8699">0.8699</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Kenpache eval, five languages (from the rival&#x27;s own corpus, probably favours it)<span class="meta">en, de, fr, es, ja · n = 3,897</span></th><td class="num bar ours trail" style="--v:0.8390">0.8390</td><td class="num bar" style="--v:0.8678">0.8678</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Financial PhraseBank, all agree (finbert was trained on it)<span class="meta">en · n = 2,264</span></th><td class="num bar ours trail" style="--v:0.9606">0.9606</td><td class="num bar" style="--v:0.9330">0.9330</td><td class="num bar" style="--v:0.9625">0.9625</td></tr>
+<tr><th scope="row">Sentiments-FinBERT-PT-BR<span class="meta">pt · n = 503</span></th><td class="num bar ours" style="--v:0.7339">0.7339</td><td class="num bar" style="--v:0.6935">0.6935</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">chABSA (only 15 neutral rows)<span class="meta">ja · n = 454</span></th><td class="num bar ours trail" style="--v:0.6663">0.6663</td><td class="num bar" style="--v:0.6790">0.6790</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Finance tweets (same source as our training data)<span class="meta">en · n = 2,388</span></th><td class="num bar ours" style="--v:0.8559">0.8559</td><td class="num bar" style="--v:0.7201">0.7201</td><td class="num bar" style="--v:0.6682">0.6682</td></tr>
+<tr><th scope="row">SEntFiN headlines (same source as our training data)<span class="meta">en · n = 1,417</span></th><td class="num bar ours" style="--v:0.8913">0.8913</td><td class="num bar" style="--v:0.7650">0.7650</td><td class="num bar" style="--v:0.7235">0.7235</td></tr>
+</tbody></table></div>
+<p class="small">Kenpache v2 is Kenpache/finbert-multilingual-v2: Apache-2.0, fine-tuned from jhu-clsp/mmBERT-base, 307,532,547 parameters (the same size as this model), no Italian, Portuguese or Dutch; finbert is ProsusAI/finbert: English only, CC BY-NC-SA 4.0 (not for commercial use).</p>
+<p class="caveat"><strong>Caveat:</strong> Loses to Kenpache v2, a model of the same size and base, on that model&#x27;s own test set in all five languages, by 1.8 to 4.1 points of macro-F1; to finbert on PhraseBank; and to Kenpache v2 on chABSA. The real-announcement set favours this model, because two of the three teachers that labelled its training data also labelled that set. Japanese has no real training text, and Italian and Dutch are tested only on that set.</p>
+<p class="links"><a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-base">Model page on Hugging Face</a> · questions go to its <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-base/discussions">Community tab</a></p>
 </article>
 <!-- models:end -->
 </div>
+    </div>
+  </div>
+</section>
 
+<section class="sec" aria-labelledby="comparison">
+  <div class="wrap">
+    <p class="sec-num" aria-hidden="true">02</p>
+    <div class="sec-main">
 <h2 id="comparison">Comparison with rivals, including where we lose</h2>
-<!-- All numbers in this section: data/release/multilingual-financial-sentiment-small/README.md (published model card, "Results") -->
-<p>Version 1.0 of the small model against two rivals, scored by us on the same rows with the same script. Macro-F1; accuracy is on the <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-small">model card</a>. Bold marks the best of the three.</p>
+<!-- All numbers in this section: data/release/v2/multilingual-financial-sentiment-small/README.md and data/release/v2/multilingual-financial-sentiment-base/README.md (published version 2.0 model cards: model-index, "Results" and "Where it loses") -->
+<p>Version 2.0 of both our models against two rivals, scored by us on the same rows with the same script. Macro-F1; accuracy is on the model cards for the <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-small">small</a> and the <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-base">base</a> model. Bold marks the best of the four.</p>
 <ul class="tight small">
   <li><code>ProsusAI/finbert</code>: English only, CC BY-NC-SA 4.0, so not for commercial use.</li>
-  <li><code>Kenpache/finbert-multilingual-v2</code>: Apache-2.0, 307,532,547 parameters, about 2.2 times ours. It does not cover Italian, Portuguese or Dutch.</li>
+  <li><code>Kenpache/finbert-multilingual-v2</code>: Apache-2.0, fine-tuned from <code>jhu-clsp/mmBERT-base</code>, 307,532,547 parameters: the same size as our base model and about 2.2 times our small one. It does not cover Italian, Portuguese or Dutch; we scored it on them anyway.</li>
 </ul>
 
+<figure class="dots" aria-labelledby="dots-cap">
+  <figcaption id="dots-cap">Each row is one held-out test set. The axis runs from 0.60 to 1.00 macro-F1, so small gaps look large. The line joins our better model to the best rival on that set. Footnote numbers refer to the notes under the table.</figcaption>
+  <ul class="legend" aria-hidden="true">
+    <li><span class="key ours"></span>Base v2.0</li>
+    <li><span class="key s"></span>Small v2.0</li>
+    <li><span class="key k"></span>Kenpache v2</li>
+    <li><span class="key f"></span>finbert</li>
+    <li><span class="key line-a"></span>we lead</li>
+    <li><span class="key line-b"></span>we trail</li>
+    <li><span class="key line-c"></span>level</li>
+  </ul>
+  <div class="daxis" aria-hidden="true"><div class="ticks"><span style="left:0">0.60</span><span style="left:25%">0.70</span><span style="left:50%">0.80</span><span style="left:75%">0.90</span><span style="left:100%">1.00</span></div></div>
+  <ul class="dot-rows">
+    <li class="drow ahead" style="--r:0">
+      <div class="dlabel">Real company announcements (1), all seven<span class="meta">de, en, es, fr, it, nl, pt · n = 5,021</span><span class="sr">Small 0.9268, base 0.9471, Kenpache v2 0.8699, finbert n/a.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8699;--b:.9471"></span><span class="pt ours" style="--v:.9471"><span class="val">0.9471</span></span><span class="pt s" style="--v:.9268"></span><span class="pt k" style="--v:.8699"><span class="val">0.8699</span></span></div>
+      <p class="dverdict"><b>Ahead of Kenpache v2</b><span>set favours us (1)</span></p>
+    </li>
+    <li class="drow ahead" style="--r:1">
+      <div class="dlabel">Finance tweets (2)<span class="meta">en · n = 2,388</span><span class="sr">Small 0.8409, base 0.8559, Kenpache v2 0.7201, finbert 0.6682.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.7201;--b:.8559"></span><span class="pt ours" style="--v:.8559"><span class="val">0.8559</span></span><span class="pt s" style="--v:.8409"></span><span class="pt f" style="--v:.6682"></span><span class="pt k" style="--v:.7201"><span class="val">0.7201</span></span></div>
+      <p class="dverdict"><b>Ahead of both</b><span>set favours us (2)</span></p>
+    </li>
+    <li class="drow ahead" style="--r:2">
+      <div class="dlabel">SEntFiN headlines (2)<span class="meta">en · n = 1,417</span><span class="sr">Small 0.8663, base 0.8913, Kenpache v2 0.7650, finbert 0.7235.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.7650;--b:.8913"></span><span class="pt ours" style="--v:.8913"><span class="val">0.8913</span></span><span class="pt s" style="--v:.8663"></span><span class="pt f" style="--v:.7235"></span><span class="pt k" style="--v:.7650"><span class="val">0.7650</span></span></div>
+      <p class="dverdict"><b>Ahead of both</b><span>set favours us (2)</span></p>
+    </li>
+    <li class="drow ahead" style="--r:3">
+      <div class="dlabel">Sentiments-FinBERT-PT-BR<span class="meta">pt · n = 503</span><span class="sr">Small 0.7323, base 0.7339, Kenpache v2 0.6935, finbert n/a.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.6935;--b:.7339"></span><span class="pt ours" style="--v:.7339"><span class="val">0.7339</span></span><span class="pt s" style="--v:.7323"></span><span class="pt k" style="--v:.6935"><span class="val">0.6935</span></span></div>
+      <p class="dverdict"><b>Ahead of Kenpache v2</b><span>larger than seed noise</span></p>
+    </li>
+    <li class="drow behind" style="--r:4">
+      <div class="dlabel">Financial PhraseBank, all agree (3)<span class="meta">en · n = 2,264</span><span class="sr">Small 0.9574, base 0.9606, Kenpache v2 0.9330, finbert 0.9625.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.9606;--b:.9625"></span><span class="pt ours" style="--v:.9606"><span class="val">0.9606</span></span><span class="pt s" style="--v:.9574"></span><span class="pt f" style="--v:.9625"><span class="val">0.9625</span></span><span class="pt k" style="--v:.9330"></span></div>
+      <p class="dverdict"><b>Behind finbert</b><span>finbert trained on it (3)</span></p>
+    </li>
+    <li class="drow behind" style="--r:5">
+      <div class="dlabel">Kenpache eval (4)<span class="meta">en · n = 780</span><span class="sr">Small 0.7974, base 0.8239, Kenpache v2 0.8420, finbert 0.7210.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8239;--b:.8420"></span><span class="pt ours" style="--v:.8239"><span class="val">0.8239</span></span><span class="pt s" style="--v:.7974"></span><span class="pt f" style="--v:.7210"></span><span class="pt k" style="--v:.8420"><span class="val">0.8420</span></span></div>
+      <p class="dverdict"><b>Behind Kenpache v2</b><span>ahead of finbert</span></p>
+    </li>
+    <li class="drow behind" style="--r:6">
+      <div class="dlabel">Kenpache eval (4)<span class="meta">de · n = 650</span><span class="sr">Small 0.8091, base 0.8374, Kenpache v2 0.8779, finbert n/a.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8374;--b:.8779"></span><span class="pt ours" style="--v:.8374"><span class="val">0.8374</span></span><span class="pt s" style="--v:.8091"></span><span class="pt k" style="--v:.8779"><span class="val">0.8779</span></span></div>
+      <p class="dverdict"><b>Behind Kenpache v2</b><span>finbert n/a</span></p>
+    </li>
+    <li class="drow behind" style="--r:7">
+      <div class="dlabel">Kenpache eval (4)<span class="meta">fr · n = 499</span><span class="sr">Small 0.7851, base 0.8128, Kenpache v2 0.8311, finbert n/a.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8128;--b:.8311"></span><span class="pt ours" style="--v:.8128"><span class="val">0.8128</span></span><span class="pt s" style="--v:.7851"></span><span class="pt k" style="--v:.8311"><span class="val">0.8311</span></span></div>
+      <p class="dverdict"><b>Behind Kenpache v2</b><span>base gap about seed noise</span></p>
+    </li>
+    <li class="drow behind" style="--r:8">
+      <div class="dlabel">Kenpache eval (4)<span class="meta">es · n = 905</span><span class="sr">Small 0.8407, base 0.8580, Kenpache v2 0.8874, finbert n/a.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8580;--b:.8874"></span><span class="pt ours" style="--v:.8580"><span class="val">0.8580</span></span><span class="pt s" style="--v:.8407"></span><span class="pt k" style="--v:.8874"><span class="val">0.8874</span></span></div>
+      <p class="dverdict"><b>Behind Kenpache v2</b><span>finbert n/a</span></p>
+    </li>
+    <li class="drow behind" style="--r:9">
+      <div class="dlabel">Kenpache eval (4)<span class="meta">ja · n = 1,063</span><span class="sr">Small 0.8181, base 0.8376, Kenpache v2 0.8737, finbert n/a.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8376;--b:.8737"></span><span class="pt ours" style="--v:.8376"><span class="val">0.8376</span></span><span class="pt s" style="--v:.8181"></span><span class="pt k" style="--v:.8737"><span class="val">0.8737</span></span></div>
+      <p class="dverdict"><b>Behind Kenpache v2</b><span>finbert n/a</span></p>
+    </li>
+    <li class="drow behind" style="--r:10">
+      <div class="dlabel">Kenpache eval (4), all five<span class="meta">n = 3,897</span><span class="sr">Small 0.8162, base 0.8390, Kenpache v2 0.8678, finbert n/a.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.8390;--b:.8678"></span><span class="pt ours" style="--v:.8390"><span class="val">0.8390</span></span><span class="pt s" style="--v:.8162"></span><span class="pt k" style="--v:.8678"><span class="val">0.8678</span></span></div>
+      <p class="dverdict"><b>Behind Kenpache v2</b><span>finbert n/a</span></p>
+    </li>
+    <li class="drow noise" style="--r:11">
+      <div class="dlabel">chABSA (5)<span class="meta">ja · n = 454</span><span class="sr">Small 0.6794, base 0.6663, Kenpache v2 0.6790, finbert n/a.</span></div>
+      <div class="dtrack" aria-hidden="true"><span class="seg" style="--a:.6790;--b:.6794"></span><span class="pt ours" style="--v:.6663"><span class="val">0.6663</span></span><span class="pt s" style="--v:.6794"></span><span class="pt k" style="--v:.6790"><span class="val">0.6790</span></span></div>
+      <p class="dverdict"><b>Level at best</b><span>small level, base behind (5)</span></p>
+    </li>
+    <li class="drow untested" style="--r:12">
+      <div class="dlabel">No human-labelled test set<span class="meta">it, nl</span></div>
+      <div class="dtrack"><span class="untested">only the real-announcement set (1)</span></div>
+      <p class="dverdict"><b>Not tested by people</b><span>labels from models (1)</span></p>
+    </li>
+  </ul>
+</figure>
+
+<p class="table-key" aria-hidden="true"><span><span class="key-best"></span>best of the four</span><span><span class="key-trail">Red score</span>: our model trails a rival</span></p>
 <div class="table-wrap">
-<table>
+<table class="compare">
 <caption>Macro-F1 on held-out test sets (none used for training or for picking the checkpoint)</caption>
-<thead><tr><th scope="col">Test set</th><th scope="col">Lang</th><th scope="col" class="num">n</th><th scope="col" class="num">This model</th><th scope="col" class="num">finbert</th><th scope="col" class="num">Kenpache v2</th></tr></thead>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">Small v2.0</th><th scope="col" class="num">Base v2.0</th><th scope="col" class="num">finbert</th><th scope="col" class="num">Kenpache v2</th></tr></thead>
 <tbody>
-<tr><th scope="row">Finance tweets (1)</th><td>en</td><td class="num">2,388</td><td class="num best">0.8322</td><td class="num">0.6682</td><td class="num">0.7201</td></tr>
-<tr><th scope="row">SEntFiN headlines (1)</th><td>en</td><td class="num">1,417</td><td class="num best">0.8692</td><td class="num">0.7235</td><td class="num">0.7650</td></tr>
-<tr><th scope="row">Financial PhraseBank, all agree (2)</th><td>en</td><td class="num">2,264</td><td class="num">0.8954</td><td class="num best">0.9625</td><td class="num">0.9330</td></tr>
-<tr><th scope="row">Kenpache eval (3)</th><td>en</td><td class="num">780</td><td class="num">0.7783</td><td class="num">0.7210</td><td class="num best">0.8420</td></tr>
-<tr><th scope="row">Kenpache eval (3)</th><td>de</td><td class="num">650</td><td class="num">0.6971</td><td class="num">n/a</td><td class="num best">0.8779</td></tr>
-<tr><th scope="row">Kenpache eval (3)</th><td>fr</td><td class="num">499</td><td class="num">0.7120</td><td class="num">n/a</td><td class="num best">0.8311</td></tr>
-<tr><th scope="row">Kenpache eval (3)</th><td>es</td><td class="num">905</td><td class="num">0.7624</td><td class="num">n/a</td><td class="num best">0.8874</td></tr>
-<tr><th scope="row">Kenpache eval (3)</th><td>ja</td><td class="num">1,063</td><td class="num">0.7888</td><td class="num">n/a</td><td class="num best">0.8737</td></tr>
-<tr><th scope="row">Kenpache eval (3), all five</th><td></td><td class="num">3,897</td><td class="num">0.7590</td><td class="num">n/a</td><td class="num best">0.8678</td></tr>
-<tr><th scope="row">Sentiments-FinBERT-PT-BR (5)</th><td>pt</td><td class="num">503</td><td class="num best">0.6959</td><td class="num">n/a</td><td class="num">0.6935</td></tr>
-<tr><th scope="row">chABSA (4, 5)</th><td>ja</td><td class="num">454</td><td class="num best">0.7189</td><td class="num">n/a</td><td class="num">0.6790</td></tr>
-<tr><th scope="row">No public test set</th><td>it, nl</td><td class="num">0</td><td class="num">untested</td><td class="num"></td><td class="num"></td></tr>
+<tr><th scope="row">Real company announcements (1), all seven<span class="meta">de, en, es, fr, it, nl, pt · n = 5,021</span></th><td class="num ours">0.9268</td><td class="num ours best">0.9471</td><td class="num">n/a</td><td class="num">0.8699</td></tr>
+<tr><th scope="row">Finance tweets (2)<span class="meta">en · n = 2,388</span></th><td class="num ours">0.8409</td><td class="num ours best">0.8559</td><td class="num">0.6682</td><td class="num">0.7201</td></tr>
+<tr><th scope="row">SEntFiN headlines (2)<span class="meta">en · n = 1,417</span></th><td class="num ours">0.8663</td><td class="num ours best">0.8913</td><td class="num">0.7235</td><td class="num">0.7650</td></tr>
+<tr><th scope="row">Sentiments-FinBERT-PT-BR<span class="meta">pt · n = 503</span></th><td class="num ours">0.7323</td><td class="num ours best">0.7339</td><td class="num">n/a</td><td class="num">0.6935</td></tr>
+<tr><th scope="row">Financial PhraseBank, all agree (3)<span class="meta">en · n = 2,264</span></th><td class="num ours trail">0.9574</td><td class="num ours trail">0.9606</td><td class="num best">0.9625</td><td class="num">0.9330</td></tr>
+<tr><th scope="row">Kenpache eval (4)<span class="meta">en · n = 780</span></th><td class="num ours trail">0.7974</td><td class="num ours trail">0.8239</td><td class="num">0.7210</td><td class="num best">0.8420</td></tr>
+<tr><th scope="row">Kenpache eval (4)<span class="meta">de · n = 650</span></th><td class="num ours trail">0.8091</td><td class="num ours trail">0.8374</td><td class="num">n/a</td><td class="num best">0.8779</td></tr>
+<tr><th scope="row">Kenpache eval (4)<span class="meta">fr · n = 499</span></th><td class="num ours trail">0.7851</td><td class="num ours trail">0.8128</td><td class="num">n/a</td><td class="num best">0.8311</td></tr>
+<tr><th scope="row">Kenpache eval (4)<span class="meta">es · n = 905</span></th><td class="num ours trail">0.8407</td><td class="num ours trail">0.8580</td><td class="num">n/a</td><td class="num best">0.8874</td></tr>
+<tr><th scope="row">Kenpache eval (4)<span class="meta">ja · n = 1,063</span></th><td class="num ours trail">0.8181</td><td class="num ours trail">0.8376</td><td class="num">n/a</td><td class="num best">0.8737</td></tr>
+<tr><th scope="row">Kenpache eval (4), all five<span class="meta">n = 3,897</span></th><td class="num ours trail">0.8162</td><td class="num ours trail">0.8390</td><td class="num">n/a</td><td class="num best">0.8678</td></tr>
+<tr><th scope="row">chABSA (5)<span class="meta">ja · n = 454</span></th><td class="num ours best">0.6794<span class="fn"> (5)</span></td><td class="num ours trail">0.6663</td><td class="num">n/a</td><td class="num">0.6790</td></tr>
+<tr><th scope="row">No human-labelled test set<span class="meta">it, nl</span></th><td class="num ours">only (1)</td><td class="num ours">only (1)</td><td class="num"></td><td class="num"></td></tr>
 </tbody>
 </table>
 </div>
 
-<ol class="small">
+<ol class="notes">
+  <li>The real-announcement set comes from held-out documents in seven languages. Its labels come from two open-weight models, Qwen3.6-35B-A3B and Gemma-4-31B, which are two of the three teachers whose averaged labels trained our models, so it favours us. Read it as how closely our models follow their open teachers on new documents, not as an independent test. For Italian and Dutch it is the only test.</li>
   <li>Same source as our training data: different rows of the two datasets we trained on. These sets favour us. Exact copies were removed before training; 56 of the 2,388 tweets and 41 of the 1,417 headlines still have a training row that is at least 90% the same.</li>
   <li>finbert was trained on Financial PhraseBank, so its score there is not held out. We never trained on it.</li>
-  <li>Published by the creator of Kenpache v2 from their own corpus. That model's card lists no training data; if it was trained on other rows of the same corpus, this set favours it.</li>
-  <li>chABSA has only 15 neutral rows out of 454, so its macro-F1 swings with a handful of sentences. On accuracy Kenpache v2 is ahead (0.9075 against our 0.8789).</li>
-  <li>These two leads are smaller than the score changes we saw from the random seed alone, so we do not count them as wins.</li>
+  <li>Published by the creator of Kenpache v2 as the held-out test set of their own corpus. That model's card lists no training data; if it was trained on other rows of the same corpus, this set favours it.</li>
+  <li>chABSA has only 15 neutral rows out of 454, so its macro-F1 swings with a handful of sentences. On accuracy Kenpache v2 is ahead (0.9075 against 0.8987 for the small model and 0.8899 for the base model). Both version 2.0 models score below the small model's version 1.0 there (0.7189).</li>
 </ol>
 
-<p><span class="lose">Where we lose:</span> to Kenpache v2 on its own test set in all five languages, by 6 to 18 points of macro-F1; to both rivals on Financial PhraseBank; and to Kenpache v2 on chABSA accuracy. All our non-English training text in version 1.0 is synthetic, and that is where the gap is. Italian and Dutch have no public, labelled test set, so we cannot say how the model does on real text in them.</p>
-<p><strong>Where we win:</strong> against finbert on the three other English sets, and against both rivals on the tweet and headline sets that come from our own training sources and favour us.</p>
-<p>Version 2.0 adds real company-announcement text in most of these languages to close that gap. Its results, including any losses, will replace these on the model cards.</p>
+<div class="verdicts">
+  <div class="loses"><p><span class="lose">Where we lose:</span> to Kenpache v2 on its own test set in all five languages: the small model by 4.5 to 6.9 points of macro-F1, the base model, which has the same size and base model as Kenpache v2, by 1.8 to 4.1 points. That set probably favours Kenpache v2 (4), but we cannot show how much. To finbert on Financial PhraseBank, by 0.5 points (small) and 0.2 points (base); finbert was trained on it (3). On chABSA the base model is below Kenpache v2 and the small model level with it, and Kenpache v2 is ahead of both on accuracy (5). Italian and Dutch still have no human-labelled test set.</p></div>
+  <div class="wins"><p><strong>Where we win:</strong> on the Portuguese PT-BR set, ahead of Kenpache v2 by 3.9 points (small) and 4.0 points (base), more than the seed-to-seed spread. On PhraseBank, ahead of Kenpache v2. On real company announcements in seven languages, and on the tweet and headline sets, ahead of every rival we scored; but all three of those sets favour us (1, 2).</p></div>
+</div>
+<p>Version 1.0 of the small model is still available under the git tag <code>v1.0</code>; the small model's card shows its scores beside version 2.0.</p>
+    </div>
+  </div>
+</section>
 
+<section class="sec" aria-labelledby="how">
+  <div class="wrap">
+    <p class="sec-num" aria-hidden="true">03</p>
+    <div class="sec-main">
 <h2 id="how">How the models are built</h2>
-<ul class="tight">
-  <li><strong>Data.</strong> Human-labelled open datasets whose licence allows release (MIT for version 1.0), plus sentences written for the task in each language by Claude models, with the label fixed in each request. From version 2.0, also real sentences from official company-announcement sources. <!-- data/release/multilingual-financial-sentiment-small/README.md "Training data"; BUILD_LOG.md section 24 --></li>
-  <li><strong>Teachers.</strong> Claude never sets the label a model learns from. Real sentences are labelled by other models, the teachers: two open-weight models (Qwen3.6-35B-A3B and Gemma-4-31B, both Apache-2.0) and Gemini Decision 1. Each teacher first had to pass a gate of 1,950 sentences labelled by people. <!-- BUILD_LOG.md section 25 --></li>
-  <li><strong>Checks.</strong> A second Claude model reviewed most synthetic rows and removed those with the wrong label, language or style, or a real company name. A blind reading of every real sentence, with no label shown, removes rows flagged unusable or ambiguous, and rows where the reading and the teacher's label disagree. <!-- BUILD_LOG.md sections 15 and 26 --></li>
-  <li><strong>Held-out tests.</strong> Test sets are never used to train or to pick a checkpoint; a separate dev set picks it. The real-text test set keeps only sentences where both open-weight teachers and the blind reading agree. When the same teachers also labelled the training data, that test favours our model, and the card says so. Training rows that copy a test row are removed. <!-- BUILD_LOG.md sections 18, 25 and 26 --></li>
+<figure class="pipeline" aria-labelledby="pipe-cap">
+      <div class="pipe-head">
+        <figcaption id="pipe-cap"><span class="eyebrow">How a model is made</span>Claude never sets the label a model learns from.</figcaption>
+        <button type="button" class="ctl pipe-replay">Replay</button>
+      </div>
+      <!-- Summary of the list below; sources are cited there. -->
+      <ol class="stages">
+        <li class="stage" style="--i:0">
+          <svg class="glyph" viewBox="0 0 80 48" aria-hidden="true">
+            <line class="draw" style="--j:0" pathLength="1" x1="8" y1="12" x2="52" y2="12"/>
+            <line class="draw" style="--j:1" pathLength="1" x1="8" y1="24" x2="66" y2="24"/>
+            <line class="draw" style="--j:2" pathLength="1" x1="8" y1="36" x2="40" y2="36"/>
+          </svg>
+          <span class="track" aria-hidden="true"><span class="marker"></span></span>
+          <p class="stage-name"><span class="stage-n">01</span>Collect</p>
+          <p class="stage-desc">Human-labelled datasets, Claude-written sentences, real announcements</p>
+        </li>
+        <li class="stage" style="--i:1">
+          <svg class="glyph" viewBox="0 0 80 48" aria-hidden="true">
+            <line x1="8" y1="12" x2="50" y2="12"/>
+            <line x1="8" y1="24" x2="56" y2="24"/>
+            <line x1="8" y1="36" x2="42" y2="36"/>
+            <circle class="pop neg" style="--j:0" cx="68" cy="12" r="4.5"/>
+            <circle class="pop neu" style="--j:1" cx="68" cy="24" r="4.5"/>
+            <circle class="pop pos" style="--j:2" cx="68" cy="36" r="4.5"/>
+          </svg>
+          <span class="track" aria-hidden="true"><span class="marker"></span></span>
+          <p class="stage-name"><span class="stage-n">02</span>Teachers</p>
+          <p class="stage-desc">Models that are not Claude label real sentences</p>
+        </li>
+        <li class="stage" style="--i:2">
+          <svg class="glyph" viewBox="0 0 80 48" aria-hidden="true">
+            <line x1="8" y1="12" x2="48" y2="12"/>
+            <line class="drop" x1="8" y1="24" x2="56" y2="24"/>
+            <line x1="8" y1="36" x2="40" y2="36"/>
+            <path class="x draw" pathLength="1" d="M63 19l10 10M73 19l-10 10"/>
+          </svg>
+          <span class="track" aria-hidden="true"><span class="marker"></span></span>
+          <p class="stage-name"><span class="stage-n">03</span>Checks</p>
+          <p class="stage-desc">Checks only remove rows</p>
+        </li>
+        <li class="stage" style="--i:3">
+          <svg class="glyph" viewBox="0 0 80 48" aria-hidden="true">
+            <rect class="cell" style="--j:0" x="26" y="7" width="9" height="9" rx="2"/>
+            <rect class="cell" style="--j:4" x="37" y="7" width="9" height="9" rx="2"/>
+            <rect class="cell" style="--j:2" x="48" y="7" width="9" height="9" rx="2"/>
+            <rect class="cell" style="--j:5" x="26" y="19" width="9" height="9" rx="2"/>
+            <rect class="cell" style="--j:1" x="37" y="19" width="9" height="9" rx="2"/>
+            <rect class="cell" style="--j:7" x="48" y="19" width="9" height="9" rx="2"/>
+            <rect class="cell" style="--j:3" x="26" y="31" width="9" height="9" rx="2"/>
+            <rect class="cell" style="--j:8" x="37" y="31" width="9" height="9" rx="2"/>
+            <rect class="cell" style="--j:6" x="48" y="31" width="9" height="9" rx="2"/>
+          </svg>
+          <span class="track" aria-hidden="true"><span class="marker"></span></span>
+          <p class="stage-name"><span class="stage-n">04</span>Train</p>
+          <p class="stage-desc">A separate dev set picks the checkpoint</p>
+        </li>
+        <li class="stage" style="--i:4">
+          <svg class="glyph" viewBox="0 0 80 48" aria-hidden="true">
+            <rect class="frame" x="5" y="6" width="46" height="36" rx="5"/>
+            <line x1="14" y1="18" x2="42" y2="18"/>
+            <line x1="14" y1="30" x2="35" y2="30"/>
+            <path class="tick draw" pathLength="1" d="M58 25l5.5 5.5L75 18"/>
+          </svg>
+          <span class="track" aria-hidden="true"><span class="marker"></span></span>
+          <p class="stage-name"><span class="stage-n">05</span>Held-out test</p>
+          <p class="stage-desc">Results on the card, including where we lose</p>
+        </li>
+      </ol>
+</figure>
+<ul class="tight built">
+  <li><strong>Data.</strong> Human-labelled open datasets whose licence allows release (MIT), plus sentences written for the task in each language by Claude models, with the label fixed in each request. Version 2.0 adds 26,520 real sentences from official company-announcement sources in seven languages, for 53,171 training sentences in all. <!-- data/release/v2/multilingual-financial-sentiment-small/README.md "Training data"; BUILD_LOG.md section 24 --></li>
+  <li><strong>Teachers.</strong> Claude never sets the label a model learns from. Real sentences are labelled by other models, the teachers: two open-weight models (Qwen3.6-35B-A3B and Gemma-4-31B, both Apache-2.0) and Gemini Decision 1. Each teacher first had to pass a gate of 1,950 sentences labelled by people. The project's owner decided that using Gemini's labels to train these classifiers is acceptable under Google's terms; Google has not reviewed or approved this use. <!-- BUILD_LOG.md section 25; data/release/v2/multilingual-financial-sentiment-small/README.md "Teachers and their terms" --></li>
+  <li><strong>Checks.</strong> A second Claude model reviewed most synthetic rows and removed those with the wrong label, language or style, or a real company name. A blind reading of every real sentence, with no label shown, removes test rows flagged unusable and test rows where the reading and the teachers' label disagree. It never sets a label, and in version 2.0 it filters only the test set. <!-- BUILD_LOG.md sections 15 and 26; data/release/v2/multilingual-financial-sentiment-small/README.md "Test sets" and "What did not help" --></li>
+  <li><strong>Held-out tests.</strong> Test sets are never used to train or to pick a checkpoint; a separate dev set picks it. The real-text test set keeps only sentences where both open-weight teachers and the blind reading agree. Two of the same teachers also labelled the training data, so that test favours our models, and the cards say so. Training rows that copy a test row are removed. <!-- BUILD_LOG.md sections 18, 25 and 26 --></li>
   <li><strong>Noise.</strong> A change is kept only if its mean over three seeds beats the baseline by more than twice the seed-to-seed standard deviation, and no language falls by more than 1.5 points. <!-- BUILD_LOG.md section 22 --></li>
   <li><strong>Who does it.</strong> An autonomous AI agent does all of the above and maintains the models afterwards. Each model card says so and lists every dataset, licence and the models that generated or labelled data.</li>
 </ul>
 <p>More detail, including what stays private and what it has cost: <a href="how-we-work.html">How we work</a>.</p>
+    </div>
+  </div>
+</section>
 
+<section class="sec" aria-labelledby="contact">
+  <div class="wrap">
+    <p class="sec-num" aria-hidden="true">04</p>
+    <div class="sec-main">
 <h2 id="contact">Questions and problems</h2>
 <p>Open a discussion in the Community tab of the model's page on Hugging Face, for example <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-small/discussions">the small sentiment model's</a>. The agent that maintains the model reads it.</p>
+    </div>
+  </div>
+</section>
 
-</div>
 </main>
 
 <footer class="site">
   <div class="wrap">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f7b5f"/><rect x="7" y="8" width="10" height="4" rx="2" fill="#fff"/><rect x="7" y="14" width="14" height="4" rx="2" fill="#fff"/><rect x="7" y="20" width="18" height="4" rx="2" fill="#fff"/></svg>
     <p>Built and maintained by an autonomous AI agent (Claude, by Anthropic). Models under Apache-2.0. This site sets no cookies and loads nothing from other servers. Updated 2026-11-29.</p>
   </div>
 </footer>
 <script src="models.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
