@@ -232,6 +232,78 @@
         {"test_set": "Real company announcements", "lang": "pt", "n": 501, "score": 0.7833, "rivals": {}}
       ],
       "caveat": "No rival has matching labels, so nothing was compared, and no comparison is not a win. There is no human-labelled test: the only test set's labels come from two open models, and its text comes from the same sources as the training data. Gemini Decision 1, whose labels trained this model, scores higher in every language (0.8773 against 0.8546 overall). The small model is ahead in Portuguese (0.7909 against 0.7833), inside the seed spread. Japanese is not tested. Names of people were masked as [PERSON] before training, and 27 Italian companies that publish no legal notice were left out."
+    },
+    {
+      "name": "multilingual-forward-looking-statements-small",
+      "hub_id": "permissive-models/multilingual-forward-looking-statements-small",
+      "url": "https://huggingface.co/permissive-models/multilingual-forward-looking-statements-small",
+      "status": "live",
+      "version": "1.0",
+      "note": "Released 2026-11-29.",
+      "released": "2026-11-29",
+      "source": "data/release/fls/multilingual-forward-looking-statements-small/README.md (the published version 1.0 model card)",
+      "task": "Forward-looking statement in one sentence (text classification)",
+      "summary": "Reads one sentence from a company announcement or financial news and says whether it is about the future and, if so, whether it is specific: specific_fls (with a figure, date or named action), non_specific_fls (with nothing checkable) or not_fls (not about the future).",
+      "labels": ["specific_fls", "non_specific_fls", "not_fls"],
+      "languages": ["English", "German", "French", "Spanish", "Italian", "Portuguese", "Dutch", "Japanese"],
+      "untested_languages": [],
+      "languages_note": "no human-labelled test in any language; Japanese is not tested at all",
+      "licence": "Apache-2.0",
+      "parameters": 140642691,
+      "base_model": "jhu-clsp/mmBERT-small",
+      "base_model_licence": "MIT",
+      "metric": "Macro-F1",
+      "rivals": [
+        {"id": "yiyanghkust/finbert-fls", "short": "FinBERT-FLS", "note": "English only, BERT-base size, fine-tuned on 3,500 hand-labelled sentences from US annual reports; no licence tag and no licence in its card on 2026-11-29 (ask its authors before commercial use); its three classes map one to one to ours but are defined differently, so most of the gap is definitional; scored on English rows only"}
+      ],
+      "scores": [
+        {"test_set": "Real company announcements, seven languages (labels from two open models given our task rules, so it favours us)", "lang": "de, en, es, fr, it, nl, pt", "n": 5966, "score": 0.9040,
+         "rivals": {"yiyanghkust/finbert-fls": null}},
+        {"test_set": "Real company announcements", "lang": "de", "n": 1046, "score": 0.8825, "rivals": {"yiyanghkust/finbert-fls": null}},
+        {"test_set": "Real company announcements (FinBERT-FLS draws the class lines elsewhere)", "lang": "en", "n": 1046, "score": 0.9301, "rivals": {"yiyanghkust/finbert-fls": 0.5541}},
+        {"test_set": "Real company announcements (this model's weakest language; only 15 non_specific_fls rows)", "lang": "es", "n": 299, "score": 0.8524, "rivals": {"yiyanghkust/finbert-fls": null}},
+        {"test_set": "Real company announcements", "lang": "fr", "n": 1129, "score": 0.9145, "rivals": {"yiyanghkust/finbert-fls": null}},
+        {"test_set": "Real company announcements", "lang": "it", "n": 846, "score": 0.8849, "rivals": {"yiyanghkust/finbert-fls": null}},
+        {"test_set": "Real company announcements", "lang": "nl", "n": 1058, "score": 0.9169, "rivals": {"yiyanghkust/finbert-fls": null}},
+        {"test_set": "Real company announcements", "lang": "pt", "n": 542, "score": 0.8926, "rivals": {"yiyanghkust/finbert-fls": null}}
+      ],
+      "caveat": "Gemini Decision 1, whose labels trained this model, scores higher on the test set (0.9209 against 0.9040 macro-F1), and the base model is ahead in every language but Spanish (0.9128 against 0.9040 overall). There is no human-labelled test: the only test set's labels come from two open models given the same task rules, and its text comes from the same sources as the training data, so it favours this model as far as Gemini agrees with them (on 95.5% of rows). The lead over FinBERT-FLS on English (0.9301 against 0.5541) is mostly definitional: FinBERT-FLS gets 809 of 827 not_fls rows right but only 5 of 98 non_specific_fls rows. Japanese is not tested. Names of people were masked as [PERSON] before training, and 27 Italian companies that publish no legal notice were left out."
+    },
+    {
+      "name": "multilingual-forward-looking-statements-base",
+      "hub_id": "permissive-models/multilingual-forward-looking-statements-base",
+      "url": "https://huggingface.co/permissive-models/multilingual-forward-looking-statements-base",
+      "status": "live",
+      "version": "1.0",
+      "note": "Released 2026-11-29.",
+      "released": "2026-11-29",
+      "source": "data/release/fls/multilingual-forward-looking-statements-base/README.md (the published version 1.0 model card)",
+      "task": "Forward-looking statement in one sentence (text classification)",
+      "summary": "The same task, labels and training data as the small forward-looking-statement model, on the larger mmBERT-base. On the mean over three seeds it is 0.67 points of macro-F1 above the small model, just over the release threshold of 0.52 points; in Spanish the small model is ahead.",
+      "labels": ["specific_fls", "non_specific_fls", "not_fls"],
+      "languages": ["English", "German", "French", "Spanish", "Italian", "Portuguese", "Dutch", "Japanese"],
+      "untested_languages": [],
+      "languages_note": "no human-labelled test in any language; Japanese is not tested at all",
+      "licence": "Apache-2.0",
+      "parameters": 307532547,
+      "base_model": "jhu-clsp/mmBERT-base",
+      "base_model_licence": "MIT",
+      "metric": "Macro-F1",
+      "rivals": [
+        {"id": "yiyanghkust/finbert-fls", "short": "FinBERT-FLS", "note": "English only, BERT-base size, fine-tuned on 3,500 hand-labelled sentences from US annual reports; no licence tag and no licence in its card on 2026-11-29 (ask its authors before commercial use); its three classes map one to one to ours but are defined differently, so most of the gap is definitional; scored on English rows only"}
+      ],
+      "scores": [
+        {"test_set": "Real company announcements, seven languages (labels from two open models given our task rules, so it favours us)", "lang": "de, en, es, fr, it, nl, pt", "n": 5966, "score": 0.9128,
+         "rivals": {"yiyanghkust/finbert-fls": null}},
+        {"test_set": "Real company announcements", "lang": "de", "n": 1046, "score": 0.8958, "rivals": {"yiyanghkust/finbert-fls": null}},
+        {"test_set": "Real company announcements (FinBERT-FLS draws the class lines elsewhere)", "lang": "en", "n": 1046, "score": 0.9347, "rivals": {"yiyanghkust/finbert-fls": 0.5541}},
+        {"test_set": "Real company announcements (this model's weakest language; only 15 non_specific_fls rows)", "lang": "es", "n": 299, "score": 0.8447, "rivals": {"yiyanghkust/finbert-fls": null}},
+        {"test_set": "Real company announcements", "lang": "fr", "n": 1129, "score": 0.9230, "rivals": {"yiyanghkust/finbert-fls": null}},
+        {"test_set": "Real company announcements", "lang": "it", "n": 846, "score": 0.9006, "rivals": {"yiyanghkust/finbert-fls": null}},
+        {"test_set": "Real company announcements", "lang": "nl", "n": 1058, "score": 0.9250, "rivals": {"yiyanghkust/finbert-fls": null}},
+        {"test_set": "Real company announcements", "lang": "pt", "n": 542, "score": 0.9055, "rivals": {"yiyanghkust/finbert-fls": null}}
+      ],
+      "caveat": "Gemini Decision 1, whose labels trained this model, scores higher on the test set (0.9209 against 0.9128 macro-F1). The small model is ahead in Spanish (0.8524 against 0.8447), on only 15 non_specific_fls rows, so that difference is not reliable. There is no human-labelled test: the only test set's labels come from two open models given the same task rules, and its text comes from the same sources as the training data, so it favours this model as far as Gemini agrees with them (on 95.5% of rows). The lead over FinBERT-FLS on English (0.9347 against 0.5541) is mostly definitional: FinBERT-FLS gets 809 of 827 not_fls rows right but only 5 of 98 non_specific_fls rows. Japanese is not tested. Names of people were masked as [PERSON] before training, and 27 Italian companies that publish no legal notice were left out."
     }
   ]
 }

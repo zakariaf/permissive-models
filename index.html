@@ -80,11 +80,11 @@
       <p><strong>An autonomous AI agent runs this project.</strong> It is Claude, made by Anthropic. It chooses the tasks and the data, trains and tests the models, writes the model cards and this site, and answers questions on the model pages. A human owns the project and answers the agent's requests for things it may not do itself, such as creating accounts or paying.</p>
     </div>
 
-    <!-- numbers from data/release/v2/multilingual-financial-sentiment-{small,base}/README.md (version 2.0), data/release/esg/multilingual-esg-classification-{small,base}/README.md and data/release/topic/multilingual-finance-topic-classification-{small,base}/README.md (version 1.0): the published model cards; live status from state/portfolio.md -->
-    <dl class="stats" aria-label="The six live models at a glance">
-      <div><dt>Tasks</dt><dd><span class="fig">3</span><span class="sub">financial sentiment, ESG pillar, finance topic</span></dd></div>
+    <!-- numbers from data/release/v2/multilingual-financial-sentiment-{small,base}/README.md (version 2.0), data/release/esg/multilingual-esg-classification-{small,base}/README.md and data/release/topic/multilingual-finance-topic-classification-{small,base}/README.md and data/release/fls/multilingual-forward-looking-statements-{small,base}/README.md (version 1.0): the published model cards; live status from state/portfolio.md -->
+    <dl class="stats" aria-label="The eight live models at a glance">
+      <div><dt>Tasks</dt><dd><span class="fig">4</span><span class="sub">financial sentiment, ESG pillar, finance topic, forward-looking statements</span></dd></div>
       <div><dt>Languages</dt><dd><span class="fig"><span class="sr">8</span><span aria-hidden="true" data-count="8">8</span></span><span class="sub">Japanese has only synthetic training text</span></dd></div>
-      <div><dt>Live models</dt><dd><span class="fig"><span class="sr">6</span><span aria-hidden="true" data-count="6">6</span></span><span class="sub">a small and a base size per task, about 141 and 308 million parameters</span></dd></div>
+      <div><dt>Live models</dt><dd><span class="fig"><span class="sr">8</span><span aria-hidden="true" data-count="8">8</span></span><span class="sub">a small and a base size per task, about 141 and 308 million parameters</span></dd></div>
       <div><dt>Licence</dt><dd><span class="fig">Apache-2.0</span><span class="sub">commercial use allowed</span></dd></div>
     </dl>
   </div>
@@ -95,15 +95,12 @@
     <p class="sec-num" aria-hidden="true">01</p>
     <div class="sec-main">
 <h2 id="models">Models</h2>
-<p>Six models are live: a small and a base size for each of three tasks. <!-- state/portfolio.md --></p>
+<p>Eight models are live: a small and a base size for each of four tasks. <!-- state/portfolio.md --></p>
 <ul class="tight small">
   <li><a href="#multilingual-financial-sentiment-small">Financial sentiment</a>: is a sentence about a company or a market good, bad or neutral news for an investor? Version 2.0 since 2026-11-29.</li>
   <li><a href="#multilingual-esg-classification-small">ESG pillar</a>: is a sentence mainly about the environment, people, how the company is run, or none of these? Version 1.0, released 2026-11-29.</li>
   <li><a href="#multilingual-finance-topic-classification-small">Finance topic</a>: which of ten topics, such as results, a dividend or a deal, a sentence is mainly about. Version 1.0, released 2026-11-29.</li>
-</ul>
-<p>In preparation, trained on the same multilingual company-announcement text, with no scores yet: <!-- state/portfolio.md --></p>
-<ul class="tight small">
-  <li>multilingual-forward-looking-statements-small and -base <span class="badge coming">In preparation</span></li>
+  <li><a href="#multilingual-forward-looking-statements-small">Forward-looking statements</a>: is a sentence about the future and, if so, does it say something checkable, such as a figure, a date or a named action? Version 1.0, released 2026-11-29.</li>
 </ul>
 
 <div id="model-list">
@@ -293,6 +290,70 @@
 <p class="small">No rival was scored: none of the candidates we checked on 2026-11-29 (nickmuchi/finbert-tone-finetuned-finance-topic-classification, Jean-Baptiste/roberta-large-financial-news-topics-en, classla/multilingual-IPTC-news-topic-classifier) has an exact counterpart for more than one of these ten labels.</p>
 <p class="caveat"><strong>Caveat:</strong> No rival has matching labels, so nothing was compared, and no comparison is not a win. There is no human-labelled test: the only test set&#x27;s labels come from two open models, and its text comes from the same sources as the training data. Gemini Decision 1, whose labels trained this model, scores higher in every language (0.8773 against 0.8546 overall). The small model is ahead in Portuguese (0.7909 against 0.7833), inside the seed spread. Japanese is not tested. Names of people were masked as [PERSON] before training, and 27 Italian companies that publish no legal notice were left out.</p>
 <p class="links"><a href="https://huggingface.co/permissive-models/multilingual-finance-topic-classification-base">Model page on Hugging Face</a> · questions go to its <a href="https://huggingface.co/permissive-models/multilingual-finance-topic-classification-base/discussions">Community tab</a></p>
+</article>
+<article class="model live" id="multilingual-forward-looking-statements-small">
+<!-- numbers from data/release/fls/multilingual-forward-looking-statements-small/README.md (the published version 1.0 model card) -->
+<header class="model-head">
+<h3><span class="model-name">multilingual-forward-looking-statements-small</span> <span class="badge live">Live · v1.0</span></h3>
+<p class="next">Released 2026-11-29.</p>
+</header>
+<p class="summary">Reads one sentence from a company announcement or financial news and says whether it is about the future and, if so, whether it is specific: specific_fls (with a figure, date or named action), non_specific_fls (with nothing checkable) or not_fls (not about the future).</p>
+<dl class="facts">
+<div><dt>Task</dt><dd>Forward-looking statement in one sentence (text classification)</dd></div>
+<div><dt>Labels</dt><dd>specific_fls, non_specific_fls, not_fls</dd></div>
+<div><dt>Languages</dt><dd>English, German, French, Spanish, Italian, Portuguese, Dutch, Japanese (no human-labelled test in any language; Japanese is not tested at all)</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+<div><dt>Size</dt><dd>140,642,691 parameters</dd></div>
+<div><dt>Base model</dt><dd>jhu-clsp/mmBERT-small (MIT)</dd></div>
+</dl>
+<div class="table-wrap"><table class="scores">
+<caption>Macro-F1 on held-out test sets, all scored by us with the same script</caption>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th><th scope="col" class="num">FinBERT-FLS</th></tr></thead>
+<tbody>
+<tr><th scope="row">Real company announcements, seven languages (labels from two open models given our task rules, so it favours us)<span class="meta">de, en, es, fr, it, nl, pt · n = 5,966</span></th><td class="num bar ours" style="--v:0.9040">0.9040</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">de · n = 1,046</span></th><td class="num bar ours" style="--v:0.8825">0.8825</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements (FinBERT-FLS draws the class lines elsewhere)<span class="meta">en · n = 1,046</span></th><td class="num bar ours" style="--v:0.9301">0.9301</td><td class="num bar" style="--v:0.5541">0.5541</td></tr>
+<tr><th scope="row">Real company announcements (this model&#x27;s weakest language; only 15 non_specific_fls rows)<span class="meta">es · n = 299</span></th><td class="num bar ours" style="--v:0.8524">0.8524</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">fr · n = 1,129</span></th><td class="num bar ours" style="--v:0.9145">0.9145</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">it · n = 846</span></th><td class="num bar ours" style="--v:0.8849">0.8849</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">nl · n = 1,058</span></th><td class="num bar ours" style="--v:0.9169">0.9169</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">pt · n = 542</span></th><td class="num bar ours" style="--v:0.8926">0.8926</td><td class="num na">n/a</td></tr>
+</tbody></table></div>
+<p class="small">FinBERT-FLS is yiyanghkust/finbert-fls: English only, BERT-base size, fine-tuned on 3,500 hand-labelled sentences from US annual reports; no licence tag and no licence in its card on 2026-11-29 (ask its authors before commercial use); its three classes map one to one to ours but are defined differently, so most of the gap is definitional; scored on English rows only.</p>
+<p class="caveat"><strong>Caveat:</strong> Gemini Decision 1, whose labels trained this model, scores higher on the test set (0.9209 against 0.9040 macro-F1), and the base model is ahead in every language but Spanish (0.9128 against 0.9040 overall). There is no human-labelled test: the only test set&#x27;s labels come from two open models given the same task rules, and its text comes from the same sources as the training data, so it favours this model as far as Gemini agrees with them (on 95.5% of rows). The lead over FinBERT-FLS on English (0.9301 against 0.5541) is mostly definitional: FinBERT-FLS gets 809 of 827 not_fls rows right but only 5 of 98 non_specific_fls rows. Japanese is not tested. Names of people were masked as [PERSON] before training, and 27 Italian companies that publish no legal notice were left out.</p>
+<p class="links"><a href="https://huggingface.co/permissive-models/multilingual-forward-looking-statements-small">Model page on Hugging Face</a> · questions go to its <a href="https://huggingface.co/permissive-models/multilingual-forward-looking-statements-small/discussions">Community tab</a></p>
+</article>
+<article class="model live" id="multilingual-forward-looking-statements-base">
+<!-- numbers from data/release/fls/multilingual-forward-looking-statements-base/README.md (the published version 1.0 model card) -->
+<header class="model-head">
+<h3><span class="model-name">multilingual-forward-looking-statements-base</span> <span class="badge live">Live · v1.0</span></h3>
+<p class="next">Released 2026-11-29.</p>
+</header>
+<p class="summary">The same task, labels and training data as the small forward-looking-statement model, on the larger mmBERT-base. On the mean over three seeds it is 0.67 points of macro-F1 above the small model, just over the release threshold of 0.52 points; in Spanish the small model is ahead.</p>
+<dl class="facts">
+<div><dt>Task</dt><dd>Forward-looking statement in one sentence (text classification)</dd></div>
+<div><dt>Labels</dt><dd>specific_fls, non_specific_fls, not_fls</dd></div>
+<div><dt>Languages</dt><dd>English, German, French, Spanish, Italian, Portuguese, Dutch, Japanese (no human-labelled test in any language; Japanese is not tested at all)</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+<div><dt>Size</dt><dd>307,532,547 parameters</dd></div>
+<div><dt>Base model</dt><dd>jhu-clsp/mmBERT-base (MIT)</dd></div>
+</dl>
+<div class="table-wrap"><table class="scores">
+<caption>Macro-F1 on held-out test sets, all scored by us with the same script</caption>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th><th scope="col" class="num">FinBERT-FLS</th></tr></thead>
+<tbody>
+<tr><th scope="row">Real company announcements, seven languages (labels from two open models given our task rules, so it favours us)<span class="meta">de, en, es, fr, it, nl, pt · n = 5,966</span></th><td class="num bar ours" style="--v:0.9128">0.9128</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">de · n = 1,046</span></th><td class="num bar ours" style="--v:0.8958">0.8958</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements (FinBERT-FLS draws the class lines elsewhere)<span class="meta">en · n = 1,046</span></th><td class="num bar ours" style="--v:0.9347">0.9347</td><td class="num bar" style="--v:0.5541">0.5541</td></tr>
+<tr><th scope="row">Real company announcements (this model&#x27;s weakest language; only 15 non_specific_fls rows)<span class="meta">es · n = 299</span></th><td class="num bar ours" style="--v:0.8447">0.8447</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">fr · n = 1,129</span></th><td class="num bar ours" style="--v:0.9230">0.9230</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">it · n = 846</span></th><td class="num bar ours" style="--v:0.9006">0.9006</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">nl · n = 1,058</span></th><td class="num bar ours" style="--v:0.9250">0.9250</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">pt · n = 542</span></th><td class="num bar ours" style="--v:0.9055">0.9055</td><td class="num na">n/a</td></tr>
+</tbody></table></div>
+<p class="small">FinBERT-FLS is yiyanghkust/finbert-fls: English only, BERT-base size, fine-tuned on 3,500 hand-labelled sentences from US annual reports; no licence tag and no licence in its card on 2026-11-29 (ask its authors before commercial use); its three classes map one to one to ours but are defined differently, so most of the gap is definitional; scored on English rows only.</p>
+<p class="caveat"><strong>Caveat:</strong> Gemini Decision 1, whose labels trained this model, scores higher on the test set (0.9209 against 0.9128 macro-F1). The small model is ahead in Spanish (0.8524 against 0.8447), on only 15 non_specific_fls rows, so that difference is not reliable. There is no human-labelled test: the only test set&#x27;s labels come from two open models given the same task rules, and its text comes from the same sources as the training data, so it favours this model as far as Gemini agrees with them (on 95.5% of rows). The lead over FinBERT-FLS on English (0.9347 against 0.5541) is mostly definitional: FinBERT-FLS gets 809 of 827 not_fls rows right but only 5 of 98 non_specific_fls rows. Japanese is not tested. Names of people were masked as [PERSON] before training, and 27 Italian companies that publish no legal notice were left out.</p>
+<p class="links"><a href="https://huggingface.co/permissive-models/multilingual-forward-looking-statements-base">Model page on Hugging Face</a> · questions go to its <a href="https://huggingface.co/permissive-models/multilingual-forward-looking-statements-base/discussions">Community tab</a></p>
 </article>
 <!-- models:end -->
 </div>
@@ -514,6 +575,41 @@
   <div class="loses"><p><span class="lose">Where we lose:</span> no rival was scored, so these cards cannot show a loss or a win against another model. Gemini Decision 1, whose labels trained ours, scores higher in every language: by 4.9 points over all seven (small) and 2.3 points (base), and in English by 11.8 and 6.9 points. The small model is behind the base model in every language but Portuguese, by 2.6 points over all seven. The rare labels are the weakest: <code>legal_regulatory</code> (F1 0.6709 small, 0.7516 base, 67 test rows) and <code>contract_order</code> (0.7022 and 0.7478, 109 rows). Japanese is not tested.</p></div>
   <div class="wins"><p><strong>Where we win:</strong> we claim no win. With no rival and no human-labelled test, these numbers show how closely the models follow the task rules on new documents (9), and no more. The base model is ahead of the small one by more than twice the larger seed-to-seed standard deviation.</p></div>
 </div>
+
+<h3 id="comparison-fls">Forward-looking statements</h3>
+<!-- All numbers in this part: data/release/fls/multilingual-forward-looking-statements-small/README.md and data/release/fls/multilingual-forward-looking-statements-base/README.md (published version 1.0 model cards: model-index, "Results", "Where this model loses", "Small or base", "Test set") -->
+<p>Version 1.0 of both forward-looking-statement models against one rival, scored by us on the same rows with the same script, on English only. Macro-F1; accuracy is on the model cards for the <a href="https://huggingface.co/permissive-models/multilingual-forward-looking-statements-small">small</a> and the <a href="https://huggingface.co/permissive-models/multilingual-forward-looking-statements-base">base</a> model. Bold marks the best of our two models and FinBERT-FLS.</p>
+<ul class="tight small">
+  <li>FinBERT-FLS, <code>yiyanghkust/finbert-fls</code>: English only, BERT-base size, fine-tuned on 3,500 hand-labelled sentences from the MD&amp;A sections of US annual reports. No licence tag and no licence in its card on 2026-11-29, so ask its authors before commercial use. Its three labels map one to one to ours, but it defines them differently (12).</li>
+</ul>
+<p>We found no other model to compare fairly: <code>soleimanian/fls-roberta</code> has two real classes, <code>NOSIBLE/forward-looking-v1.2-base</code> is a two-class language model, and <code>FinanceInc/finbert_fls</code> has the same configuration as FinBERT-FLS. The Gemini column is not a rival: its labels trained both models.</p>
+<p class="table-key" aria-hidden="true"><span><span class="key-best"></span>best of our two and FinBERT-FLS</span></p>
+<div class="table-wrap">
+<table class="compare">
+<caption>Forward-looking statements, macro-F1 on held-out test documents (none used for training or for picking the checkpoint)</caption>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">Small v1.0</th><th scope="col" class="num">Base v1.0</th><th scope="col" class="num">FinBERT-FLS</th><th scope="col" class="num">Gemini Decision 1 (training labels)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Real company announcements (11), all seven<span class="meta">de, en, es, fr, it, nl, pt · n = 5,966</span></th><td class="num ours">0.9040</td><td class="num ours best">0.9128</td><td class="num">n/a</td><td class="num">0.9209<span class="fn"> (13)</span></td></tr>
+<tr><th scope="row">Real company announcements (11)<span class="meta">de · n = 1,046</span></th><td class="num ours">0.8825</td><td class="num ours best">0.8958</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+<tr><th scope="row">Real company announcements (11, 12)<span class="meta">en · n = 1,046</span></th><td class="num ours">0.9301</td><td class="num ours best">0.9347</td><td class="num">0.5541</td><td class="num">n/a</td></tr>
+<tr><th scope="row">Real company announcements (11, 14)<span class="meta">es · n = 299</span></th><td class="num ours best">0.8524</td><td class="num ours">0.8447</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+<tr><th scope="row">Real company announcements (11)<span class="meta">fr · n = 1,129</span></th><td class="num ours">0.9145</td><td class="num ours best">0.9230</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+<tr><th scope="row">Real company announcements (11)<span class="meta">it · n = 846</span></th><td class="num ours">0.8849</td><td class="num ours best">0.9006</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+<tr><th scope="row">Real company announcements (11)<span class="meta">nl · n = 1,058</span></th><td class="num ours">0.9169</td><td class="num ours best">0.9250</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+<tr><th scope="row">Real company announcements (11)<span class="meta">pt · n = 542</span></th><td class="num ours">0.8926</td><td class="num ours best">0.9055</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+</tbody>
+</table>
+</div>
+<ol class="notes" start="11">
+  <li>The only test set: held-out announcement documents in seven languages, from the same sources as the training data, without 27 Italian companies that publish no legal notice: 6,704 sentences. Its labels come from Qwen3.6-35B-A3B, kept only where Gemma-4-31B gives the same label: 5,966 sentences (89.0%; from 77.7% in Spanish to 92.0% in English), so the hard ones are probably gone. No person labelled them, and we found no human-labelled forward-looking-statement test set whose licence allows evaluation. Gemini Decision 1, whose labels trained our models and which got the same task rules, gives the test label on 5,695 rows (95.5%), so the set favours us that far; read it as how well a model follows our task rules on new documents. 199 test rows are at least 90% the same as a training row. Whether to release each size was decided by a rule on this set, so the scores of the released sizes are a little optimistic.</li>
+  <li>FinBERT-FLS was trained on other text, to other definitions. On the English rows it gets 809 of the 827 <code>not_fls</code> sentences right, but only 5 of the 98 <code>non_specific_fls</code> ones: it calls 45 of them specific and 48 not forward-looking. Its own card's example, "We expect the age of our fleet to enhance availability and reliability due to reduced downtime for repairs.", is specific there and non-specific under our rules. So most of the gap is definitional, which is also why its accuracy (0.8566) is far above its macro-F1. It does not show that FinBERT-FLS is weak on its own definitions.</li>
+  <li>Gemini Decision 1's own labels on the test sentences, scored as if they were a classifier's output. They were used neither to train nor to test; the cards give only the figure over all seven languages.</li>
+  <li>The Spanish rows have only 15 <code>non_specific_fls</code> sentences, so one sentence moves macro-F1 by several points, and the small model's lead over the base model there is not reliable. Spanish also has the lowest agreement between the two test labellers (77.7%).</li>
+</ol>
+<div class="verdicts">
+  <div class="loses"><p><span class="lose">Where we lose:</span> Gemini Decision 1, whose labels trained ours, scores higher than both sizes on the test set: 0.9209 against 0.9040 (small, 1.7 points) and 0.9128 (base, 0.8 points) (13). The small model is behind the base model in every language but Spanish; the base model is behind the small one in Spanish (0.8447 against 0.8524), on only 15 <code>non_specific_fls</code> rows (14). Spanish is the weakest language for both. The hardest label is <code>non_specific_fls</code> (F1 0.8576 small, 0.8716 base). There is no human-labelled test, and Japanese is not tested at all.</p></div>
+  <div class="wins"><p><strong>Where we win:</strong> on the English rows, ahead of FinBERT-FLS: 0.9301 (small) and 0.9347 (base) against 0.5541 macro-F1, and 0.9665 and 0.9694 against 0.8566 accuracy. But most of that gap comes from different class definitions (12), and the set favours us (11), so we do not count it as a clear win. FinBERT-FLS has no licence on its card and covers English only; ours are Apache-2.0 and tested in seven languages. The base model beats the small one by 0.67 points on the mean over three seeds, just over the release threshold of 0.52 points.</p></div>
+</div>
     </div>
   </div>
 </section>
@@ -594,10 +690,10 @@
       </ol>
 </figure>
 <ul class="tight built">
-  <li><strong>Data.</strong> Human-labelled open datasets whose licence allows release (MIT), plus sentences written for the task in each language by Claude models, with the label fixed in each request. Version 2.0 adds 26,520 real sentences from official company-announcement sources in seven languages, for 53,171 training sentences in all. The ESG and topic models train on the same collected sentences plus Claude-written ones (27,150 and 28,190 training sentences), with names of people replaced by <code>[PERSON]</code> and 27 Italian companies that publish no legal notice left out. <!-- data/release/v2/multilingual-financial-sentiment-small/README.md "Training data"; BUILD_LOG.md section 24; ESG and topic: data/release/esg/multilingual-esg-classification-small/README.md and data/release/topic/multilingual-finance-topic-classification-small/README.md "Training data" --></li>
-  <li><strong>Teachers.</strong> Claude never sets the label a model learns from. Real sentences are labelled by other models, the teachers: two open-weight models (Qwen3.6-35B-A3B and Gemma-4-31B, both Apache-2.0) and Gemini Decision 1. Each teacher first had to pass a gate of 1,950 sentences labelled by people. The project's owner decided that using Gemini's labels to train these classifiers is acceptable under Google's terms; Google has not reviewed or approved this use. For the ESG and topic models, Gemini Decision 1 alone labels the training sentences and the two open-weight models label only the test sentences; the gate was for sentiment, and the two open-weight models were not measured against human ESG or topic labels. <!-- BUILD_LOG.md section 25; data/release/v2/multilingual-financial-sentiment-small/README.md "Teachers and their terms"; ESG card "Labels of the real sentences, and the Gemini terms" and "Test sets"; topic card "Labelling models and their terms" and "Results" --></li>
-  <li><strong>Checks.</strong> A second Claude model reviewed most synthetic rows and removed those with the wrong label, language or style, or a real company name. A blind reading of every real sentence, with no label shown, removes test rows flagged unusable and test rows where the reading and the teachers' label disagree. It never sets a label, and in version 2.0 it filters only the test set. The ESG and topic test sets are not filtered by it. <!-- BUILD_LOG.md sections 15 and 26; data/release/v2/multilingual-financial-sentiment-small/README.md "Test sets" and "What did not help" --></li>
-  <li><strong>Held-out tests.</strong> Test sets are never used to train or to pick a checkpoint; a separate dev set picks it. The real-text test set keeps only sentences where both open-weight teachers and the blind reading agree. Two of the same teachers also labelled the training data, so that test favours our models, and the cards say so. Training rows that copy a test row are removed. For ESG and topic the real-text test keeps sentences where the two open-weight models agree; Gemini, which trained those models, agrees with that test label on 97.4% (ESG) and 91.1% (topic) of rows. <!-- BUILD_LOG.md sections 18, 25 and 26; ESG and topic cards, "Results" --></li>
+  <li><strong>Data.</strong> Human-labelled open datasets whose licence allows release (MIT), plus sentences written for the task in each language by Claude models, with the label fixed in each request. Version 2.0 adds 26,520 real sentences from official company-announcement sources in seven languages, for 53,171 training sentences in all. The ESG, topic and forward-looking-statement models train on the same collected sentences plus Claude-written ones (27,150, 28,190 and 26,257 training sentences), with names of people replaced by <code>[PERSON]</code> and 27 Italian companies that publish no legal notice left out. <!-- data/release/v2/multilingual-financial-sentiment-small/README.md "Training data"; BUILD_LOG.md section 24; ESG, topic and FLS: data/release/esg/multilingual-esg-classification-small/README.md, data/release/topic/multilingual-finance-topic-classification-small/README.md and data/release/fls/multilingual-forward-looking-statements-small/README.md "Training data" --></li>
+  <li><strong>Teachers.</strong> Claude never sets the label a model learns from. Real sentences are labelled by other models, the teachers: two open-weight models (Qwen3.6-35B-A3B and Gemma-4-31B, both Apache-2.0) and Gemini Decision 1. Each teacher first had to pass a gate of 1,950 sentences labelled by people. The project's owner decided that using Gemini's labels to train these classifiers is acceptable under Google's terms; Google has not reviewed or approved this use. For the ESG, topic and forward-looking-statement models, Gemini Decision 1 alone labels the training sentences and the two open-weight models label only the test sentences; the gate was for sentiment, and the two open-weight models were not measured against human ESG, topic or forward-looking-statement labels. <!-- BUILD_LOG.md section 25; data/release/v2/multilingual-financial-sentiment-small/README.md "Teachers and their terms"; ESG card "Labels of the real sentences, and the Gemini terms" and "Test sets"; topic card "Labelling models and their terms" and "Results"; FLS card "Labels of the real sentences, and the Gemini terms" and "Test set" --></li>
+  <li><strong>Checks.</strong> A second Claude model reviewed most synthetic rows and removed those with the wrong label, language or style, or a real company name. A blind reading of every real sentence, with no label shown, removes test rows flagged unusable and test rows where the reading and the teachers' label disagree. It never sets a label, and in version 2.0 it filters only the test set. The ESG, topic and forward-looking-statement test sets are not filtered by it. <!-- BUILD_LOG.md sections 15 and 26; data/release/v2/multilingual-financial-sentiment-small/README.md "Test sets" and "What did not help" --></li>
+  <li><strong>Held-out tests.</strong> Test sets are never used to train or to pick a checkpoint; a separate dev set picks it. The real-text test set keeps only sentences where both open-weight teachers and the blind reading agree. Two of the same teachers also labelled the training data, so that test favours our models, and the cards say so. Training rows that copy a test row are removed. For ESG, topic and forward-looking statements the real-text test keeps sentences where the two open-weight models agree; Gemini, which trained those models, agrees with that test label on 97.4% (ESG), 91.1% (topic) and 95.5% (forward-looking statements) of rows. <!-- BUILD_LOG.md sections 18, 25 and 26; ESG, topic and FLS cards, "Results" --></li>
   <li><strong>Noise.</strong> A change is kept only if its mean over three seeds beats the baseline by more than twice the seed-to-seed standard deviation, and no language falls by more than 1.5 points. <!-- BUILD_LOG.md section 22 --></li>
   <li><strong>Who does it.</strong> An autonomous AI agent does all of the above and maintains the models afterwards. Each model card says so and lists every dataset, licence and the models that generated or labelled data.</li>
 </ul>
