@@ -80,11 +80,11 @@
       <p><strong>An autonomous AI agent runs this project.</strong> It is Claude, made by Anthropic. It chooses the tasks and the data, trains and tests the models, writes the model cards and this site, and answers questions on the model pages. A human owns the project and answers the agent's requests for things it may not do itself, such as creating accounts or paying.</p>
     </div>
 
-    <!-- numbers from data/release/v2/multilingual-financial-sentiment-small/README.md and data/release/v2/multilingual-financial-sentiment-base/README.md (the published version 2.0 model cards) -->
-    <dl class="stats" aria-label="The two live models at a glance, both version 2.0">
-      <div><dt>Labels</dt><dd><span class="fig">3</span><span class="sub">negative, neutral, positive</span></dd></div>
-      <div><dt>Languages</dt><dd><span class="fig"><span class="sr">8</span><span aria-hidden="true" data-count="8">8</span></span><span class="sub">no human-labelled test for Italian and Dutch</span></dd></div>
-      <div><dt>Live models</dt><dd><span class="fig"><span class="sr">2</span><span aria-hidden="true" data-count="2">2</span></span><span class="sub">v2.0: small, 140,642,691 parameters; base, 307,532,547</span></dd></div>
+    <!-- numbers from data/release/v2/multilingual-financial-sentiment-{small,base}/README.md (version 2.0), data/release/esg/multilingual-esg-classification-{small,base}/README.md and data/release/topic/multilingual-finance-topic-classification-{small,base}/README.md (version 1.0): the published model cards; live status from state/portfolio.md -->
+    <dl class="stats" aria-label="The six live models at a glance">
+      <div><dt>Tasks</dt><dd><span class="fig">3</span><span class="sub">financial sentiment, ESG pillar, finance topic</span></dd></div>
+      <div><dt>Languages</dt><dd><span class="fig"><span class="sr">8</span><span aria-hidden="true" data-count="8">8</span></span><span class="sub">Japanese has only synthetic training text</span></dd></div>
+      <div><dt>Live models</dt><dd><span class="fig"><span class="sr">6</span><span aria-hidden="true" data-count="6">6</span></span><span class="sub">a small and a base size per task, about 141 and 308 million parameters</span></dd></div>
       <div><dt>Licence</dt><dd><span class="fig">Apache-2.0</span><span class="sub">commercial use allowed</span></dd></div>
     </dl>
   </div>
@@ -95,12 +95,15 @@
     <p class="sec-num" aria-hidden="true">01</p>
     <div class="sec-main">
 <h2 id="models">Models</h2>
-<p>The first task is financial sentiment: is a sentence about a company or a market good, bad or neutral news for an investor? Two sizes are live, both at version 2.0 since 2026-11-29. <!-- state/portfolio.md --></p>
-<p>In preparation, trained on the same multilingual company-announcement text: <!-- state/portfolio.md --></p>
+<p>Six models are live: a small and a base size for each of three tasks. <!-- state/portfolio.md --></p>
 <ul class="tight small">
-  <li>multilingual-forward-looking-statements-small</li>
-  <li>multilingual-finance-topic-classification-small</li>
-  <li>multilingual-esg-classification-small</li>
+  <li><a href="#multilingual-financial-sentiment-small">Financial sentiment</a>: is a sentence about a company or a market good, bad or neutral news for an investor? Version 2.0 since 2026-11-29.</li>
+  <li><a href="#multilingual-esg-classification-small">ESG pillar</a>: is a sentence mainly about the environment, people, how the company is run, or none of these? Version 1.0, released 2026-11-29.</li>
+  <li><a href="#multilingual-finance-topic-classification-small">Finance topic</a>: which of ten topics, such as results, a dividend or a deal, a sentence is mainly about. Version 1.0, released 2026-11-29.</li>
+</ul>
+<p>In preparation, trained on the same multilingual company-announcement text, with no scores yet: <!-- state/portfolio.md --></p>
+<ul class="tight small">
+  <li>multilingual-forward-looking-statements-small and -base <span class="badge coming">In preparation</span></li>
 </ul>
 
 <div id="model-list">
@@ -167,6 +170,130 @@
 <p class="caveat"><strong>Caveat:</strong> Loses to Kenpache v2, a model of the same size and base, on that model&#x27;s own test set in all five languages, by 1.8 to 4.1 points of macro-F1; to FinBERT (ProsusAI) on PhraseBank; and to Kenpache v2 on chABSA. The real-announcement set favours this model, because two of the three teachers that labelled its training data also labelled that set. Japanese has no real training text, and Italian and Dutch are tested only on that set.</p>
 <p class="links"><a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-base">Model page on Hugging Face</a> · questions go to its <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-base/discussions">Community tab</a></p>
 </article>
+<article class="model live" id="multilingual-esg-classification-small">
+<!-- numbers from data/release/esg/multilingual-esg-classification-small/README.md (the published version 1.0 model card) -->
+<header class="model-head">
+<h3><span class="model-name">multilingual-esg-classification-small</span> <span class="badge live">Live · v1.0</span></h3>
+<p class="next">Released 2026-11-29.</p>
+</header>
+<p class="summary">Reads one sentence from a company announcement or financial news and says which ESG pillar it is mainly about: environmental, social, governance or none. It judges the main subject of the sentence, not the industry of the company.</p>
+<dl class="facts">
+<div><dt>Task</dt><dd>ESG pillar of one sentence (text classification)</dd></div>
+<div><dt>Labels</dt><dd>environmental, social, governance, none</dd></div>
+<div><dt>Languages</dt><dd>English, German, French, Spanish, Italian, Portuguese, Dutch, Japanese (human-labelled tests only in English and Spanish; Japanese is not tested at all)</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+<div><dt>Size</dt><dd>140,643,076 parameters</dd></div>
+<div><dt>Base model</dt><dd>jhu-clsp/mmBERT-small (MIT)</dd></div>
+</dl>
+<div class="table-wrap"><table class="scores">
+<caption>Macro-F1 on held-out test sets, all scored by us with the same script</caption>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th><th scope="col" class="num">FinBERT-ESG</th><th scope="col" class="num">northlight</th></tr></thead>
+<tbody>
+<tr><th scope="row">Real company announcements, seven languages (labels from two open models given our task rules, so it favours us)<span class="meta">de, en, es, fr, it, nl, pt · n = 6,418</span></th><td class="num bar ours" style="--v:0.8319">0.8319</td><td class="num na">n/a</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements, the four languages northlight covers (favours us)<span class="meta">de, en, es, fr · n = 3,785</span></th><td class="num bar ours" style="--v:0.8161">0.8161</td><td class="num na">n/a</td><td class="num bar" style="--v:0.6097">0.6097</td></tr>
+<tr><th scope="row">Real company announcements, English (favours us)<span class="meta">en · n = 1,100</span></th><td class="num bar ours" style="--v:0.8611">0.8611</td><td class="num bar" style="--v:0.4991">0.4991</td><td class="num bar" style="--v:0.5829">0.5829</td></tr>
+<tr><th scope="row">Real company announcements, Portuguese (this model&#x27;s weakest language)<span class="meta">pt · n = 611</span></th><td class="num bar ours" style="--v:0.6561">0.6561</td><td class="num na">n/a</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">ESG-EN, sustainability-report sentences labelled by people<span class="meta">en · n = 1,000</span></th><td class="num bar ours trail" style="--v:0.6579">0.6579</td><td class="num bar" style="--v:0.6443">0.6443</td><td class="num bar" style="--v:0.7233">0.7233</td></tr>
+<tr><th scope="row">Spanish events, news headlines labelled by one person<span class="meta">es · n = 1,408</span></th><td class="num bar ours trail" style="--v:0.7028">0.7028</td><td class="num na">n/a</td><td class="num bar" style="--v:0.7493">0.7493</td></tr>
+</tbody></table></div>
+<p class="small">FinBERT-ESG is yiyanghkust/finbert-esg: English only, BERT-base size, no licence tag and no licence in its card on 2026-11-29 (ask its authors before commercial use), scored on English rows only; northlight is northlight-ai/finbert-esg-multilingual-small: MIT, fine-tuned from jhu-clsp/mmBERT-small (the base of this model), scored on English, German, French and Spanish, the languages it shares with our test sets.</p>
+<p class="caveat"><strong>Caveat:</strong> Loses to northlight on both human-labelled sets: by 6.5 points of macro-F1 on ESG-EN and 4.6 points on Spanish events. The real-announcement set favours this model: its labels come from two open models given the same task rules as the training labels, and the rivals were trained to broader ESG definitions. Ahead of FinBERT-ESG on ESG-EN by 1.4 points, inside the seed spread, so level. Japanese is not tested. Names of people were masked as [PERSON] before training, and 27 Italian companies that publish no legal notice were left out.</p>
+<p class="links"><a href="https://huggingface.co/permissive-models/multilingual-esg-classification-small">Model page on Hugging Face</a> · questions go to its <a href="https://huggingface.co/permissive-models/multilingual-esg-classification-small/discussions">Community tab</a></p>
+</article>
+<article class="model live" id="multilingual-esg-classification-base">
+<!-- numbers from data/release/esg/multilingual-esg-classification-base/README.md (the published version 1.0 model card) -->
+<header class="model-head">
+<h3><span class="model-name">multilingual-esg-classification-base</span> <span class="badge live">Live · v1.0</span></h3>
+<p class="next">Released 2026-11-29.</p>
+</header>
+<p class="summary">The same task, labels and training data as the small ESG model, on the larger mmBERT-base. It scores higher than the small model on every test set, but clearly only on the real announcements; on the two human-labelled sets the gap is inside the seed spread.</p>
+<dl class="facts">
+<div><dt>Task</dt><dd>ESG pillar of one sentence (text classification)</dd></div>
+<div><dt>Labels</dt><dd>environmental, social, governance, none</dd></div>
+<div><dt>Languages</dt><dd>English, German, French, Spanish, Italian, Portuguese, Dutch, Japanese (human-labelled tests only in English and Spanish; Japanese is not tested at all)</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+<div><dt>Size</dt><dd>307,533,316 parameters</dd></div>
+<div><dt>Base model</dt><dd>jhu-clsp/mmBERT-base (MIT)</dd></div>
+</dl>
+<div class="table-wrap"><table class="scores">
+<caption>Macro-F1 on held-out test sets, all scored by us with the same script</caption>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th><th scope="col" class="num">FinBERT-ESG</th><th scope="col" class="num">northlight</th></tr></thead>
+<tbody>
+<tr><th scope="row">Real company announcements, seven languages (labels from two open models given our task rules, so it favours us)<span class="meta">de, en, es, fr, it, nl, pt · n = 6,418</span></th><td class="num bar ours" style="--v:0.8610">0.8610</td><td class="num na">n/a</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">Real company announcements, the four languages northlight covers (favours us)<span class="meta">de, en, es, fr · n = 3,785</span></th><td class="num bar ours" style="--v:0.8619">0.8619</td><td class="num na">n/a</td><td class="num bar" style="--v:0.6097">0.6097</td></tr>
+<tr><th scope="row">Real company announcements, English (favours us)<span class="meta">en · n = 1,100</span></th><td class="num bar ours" style="--v:0.8655">0.8655</td><td class="num bar" style="--v:0.4991">0.4991</td><td class="num bar" style="--v:0.5829">0.5829</td></tr>
+<tr><th scope="row">Real company announcements, Portuguese (this model&#x27;s weakest language)<span class="meta">pt · n = 611</span></th><td class="num bar ours" style="--v:0.6634">0.6634</td><td class="num na">n/a</td><td class="num na">n/a</td></tr>
+<tr><th scope="row">ESG-EN, sustainability-report sentences labelled by people<span class="meta">en · n = 1,000</span></th><td class="num bar ours trail" style="--v:0.6783">0.6783</td><td class="num bar" style="--v:0.6443">0.6443</td><td class="num bar" style="--v:0.7233">0.7233</td></tr>
+<tr><th scope="row">Spanish events, news headlines labelled by one person<span class="meta">es · n = 1,408</span></th><td class="num bar ours trail" style="--v:0.7037">0.7037</td><td class="num na">n/a</td><td class="num bar" style="--v:0.7493">0.7493</td></tr>
+</tbody></table></div>
+<p class="small">FinBERT-ESG is yiyanghkust/finbert-esg: English only, BERT-base size, no licence tag and no licence in its card on 2026-11-29 (ask its authors before commercial use), scored on English rows only; northlight is northlight-ai/finbert-esg-multilingual-small: MIT, fine-tuned from jhu-clsp/mmBERT-small (the base of our small model), scored on English, German, French and Spanish, the languages it shares with our test sets.</p>
+<p class="caveat"><strong>Caveat:</strong> Loses to northlight, a smaller model, on both human-labelled sets: by 4.5 points of macro-F1 on ESG-EN and 4.6 points on Spanish events. The real-announcement set favours this model: its labels come from two open models given the same task rules as the training labels, and the rivals were trained to broader ESG definitions. Ahead of FinBERT-ESG on ESG-EN by 3.4 points, more than the seed spread. Japanese is not tested. Names of people were masked as [PERSON] before training, and 27 Italian companies that publish no legal notice were left out.</p>
+<p class="links"><a href="https://huggingface.co/permissive-models/multilingual-esg-classification-base">Model page on Hugging Face</a> · questions go to its <a href="https://huggingface.co/permissive-models/multilingual-esg-classification-base/discussions">Community tab</a></p>
+</article>
+<article class="model live" id="multilingual-finance-topic-classification-small">
+<!-- numbers from data/release/topic/multilingual-finance-topic-classification-small/README.md (the published version 1.0 model card) -->
+<header class="model-head">
+<h3><span class="model-name">multilingual-finance-topic-classification-small</span> <span class="badge live">Live · v1.0</span></h3>
+<p class="next">Released 2026-11-29.</p>
+</header>
+<p class="summary">Reads one sentence from a company announcement or financial news and returns its main topic, one of ten labels such as results, guidance_outlook, dividend_buyback, m_and_a, financing or management_governance.</p>
+<dl class="facts">
+<div><dt>Task</dt><dd>Finance topic of one sentence (text classification)</dd></div>
+<div><dt>Labels</dt><dd>results, guidance_outlook, dividend_buyback, m_and_a, financing, management_governance, legal_regulatory, contract_order, product_operations, other</dd></div>
+<div><dt>Languages</dt><dd>English, German, French, Spanish, Italian, Portuguese, Dutch, Japanese (no human-labelled test in any language; Japanese is not tested at all)</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+<div><dt>Size</dt><dd>140,645,386 parameters</dd></div>
+<div><dt>Base model</dt><dd>jhu-clsp/mmBERT-small (MIT)</dd></div>
+</dl>
+<div class="table-wrap"><table class="scores">
+<caption>Macro-F1 on held-out test sets, all scored by us with the same script</caption>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th></tr></thead>
+<tbody>
+<tr><th scope="row">Real company announcements, seven languages (labels from two open models, not people)<span class="meta">de, en, es, fr, it, nl, pt · n = 5,674</span></th><td class="num bar ours" style="--v:0.8286">0.8286</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">de · n = 979</span></th><td class="num bar ours" style="--v:0.8278">0.8278</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">en · n = 1,013</span></th><td class="num bar ours" style="--v:0.8112">0.8112</td></tr>
+<tr><th scope="row">Real company announcements (no guidance_outlook row, which counts as an F1 of 0)<span class="meta">es · n = 321</span></th><td class="num bar ours" style="--v:0.7521">0.7521</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">fr · n = 1,085</span></th><td class="num bar ours" style="--v:0.8339">0.8339</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">it · n = 768</span></th><td class="num bar ours" style="--v:0.7894">0.7894</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">nl · n = 1,007</span></th><td class="num bar ours" style="--v:0.8095">0.8095</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">pt · n = 501</span></th><td class="num bar ours" style="--v:0.7909">0.7909</td></tr>
+</tbody></table></div>
+<p class="small">No rival was scored: none of the candidates we checked on 2026-11-29 (nickmuchi/finbert-tone-finetuned-finance-topic-classification, Jean-Baptiste/roberta-large-financial-news-topics-en, classla/multilingual-IPTC-news-topic-classifier) has an exact counterpart for more than one of these ten labels.</p>
+<p class="caveat"><strong>Caveat:</strong> No rival has matching labels, so nothing was compared, and no comparison is not a win. There is no human-labelled test: the only test set&#x27;s labels come from two open models, and its text comes from the same sources as the training data. Gemini Decision 1, whose labels trained this model, scores higher in every language (0.8773 against 0.8286 overall). Japanese is not tested. Names of people were masked as [PERSON] before training, and 27 Italian companies that publish no legal notice were left out.</p>
+<p class="links"><a href="https://huggingface.co/permissive-models/multilingual-finance-topic-classification-small">Model page on Hugging Face</a> · questions go to its <a href="https://huggingface.co/permissive-models/multilingual-finance-topic-classification-small/discussions">Community tab</a></p>
+</article>
+<article class="model live" id="multilingual-finance-topic-classification-base">
+<!-- numbers from data/release/topic/multilingual-finance-topic-classification-base/README.md (the published version 1.0 model card) -->
+<header class="model-head">
+<h3><span class="model-name">multilingual-finance-topic-classification-base</span> <span class="badge live">Live · v1.0</span></h3>
+<p class="next">Released 2026-11-29.</p>
+</header>
+<p class="summary">The same task, labels and training data as the small topic model, on the larger mmBERT-base. It is 2.6 points of macro-F1 above the small model over all seven languages, more than twice the larger seed-to-seed standard deviation; in Portuguese the small model is ahead.</p>
+<dl class="facts">
+<div><dt>Task</dt><dd>Finance topic of one sentence (text classification)</dd></div>
+<div><dt>Labels</dt><dd>results, guidance_outlook, dividend_buyback, m_and_a, financing, management_governance, legal_regulatory, contract_order, product_operations, other</dd></div>
+<div><dt>Languages</dt><dd>English, German, French, Spanish, Italian, Portuguese, Dutch, Japanese (no human-labelled test in any language; Japanese is not tested at all)</dd></div>
+<div><dt>Licence</dt><dd>Apache-2.0</dd></div>
+<div><dt>Size</dt><dd>307,537,930 parameters</dd></div>
+<div><dt>Base model</dt><dd>jhu-clsp/mmBERT-base (MIT)</dd></div>
+</dl>
+<div class="table-wrap"><table class="scores">
+<caption>Macro-F1 on held-out test sets, all scored by us with the same script</caption>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">This model</th></tr></thead>
+<tbody>
+<tr><th scope="row">Real company announcements, seven languages (labels from two open models, not people)<span class="meta">de, en, es, fr, it, nl, pt · n = 5,674</span></th><td class="num bar ours" style="--v:0.8546">0.8546</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">de · n = 979</span></th><td class="num bar ours" style="--v:0.8740">0.8740</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">en · n = 1,013</span></th><td class="num bar ours" style="--v:0.8601">0.8601</td></tr>
+<tr><th scope="row">Real company announcements (no guidance_outlook row, which counts as an F1 of 0)<span class="meta">es · n = 321</span></th><td class="num bar ours" style="--v:0.7851">0.7851</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">fr · n = 1,085</span></th><td class="num bar ours" style="--v:0.8414">0.8414</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">it · n = 768</span></th><td class="num bar ours" style="--v:0.8296">0.8296</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">nl · n = 1,007</span></th><td class="num bar ours" style="--v:0.8510">0.8510</td></tr>
+<tr><th scope="row">Real company announcements<span class="meta">pt · n = 501</span></th><td class="num bar ours" style="--v:0.7833">0.7833</td></tr>
+</tbody></table></div>
+<p class="small">No rival was scored: none of the candidates we checked on 2026-11-29 (nickmuchi/finbert-tone-finetuned-finance-topic-classification, Jean-Baptiste/roberta-large-financial-news-topics-en, classla/multilingual-IPTC-news-topic-classifier) has an exact counterpart for more than one of these ten labels.</p>
+<p class="caveat"><strong>Caveat:</strong> No rival has matching labels, so nothing was compared, and no comparison is not a win. There is no human-labelled test: the only test set&#x27;s labels come from two open models, and its text comes from the same sources as the training data. Gemini Decision 1, whose labels trained this model, scores higher in every language (0.8773 against 0.8546 overall). The small model is ahead in Portuguese (0.7909 against 0.7833), inside the seed spread. Japanese is not tested. Names of people were masked as [PERSON] before training, and 27 Italian companies that publish no legal notice were left out.</p>
+<p class="links"><a href="https://huggingface.co/permissive-models/multilingual-finance-topic-classification-base">Model page on Hugging Face</a> · questions go to its <a href="https://huggingface.co/permissive-models/multilingual-finance-topic-classification-base/discussions">Community tab</a></p>
+</article>
 <!-- models:end -->
 </div>
     </div>
@@ -178,6 +305,7 @@
     <p class="sec-num" aria-hidden="true">02</p>
     <div class="sec-main">
 <h2 id="comparison">Comparison with rivals, including where we lose</h2>
+<h3 id="comparison-sentiment">Financial sentiment</h3>
 <!-- All numbers in this section: data/release/v2/multilingual-financial-sentiment-small/README.md and data/release/v2/multilingual-financial-sentiment-base/README.md (published version 2.0 model cards: model-index, "Results" and "Where it loses") -->
 <!-- FinBERT-tone numbers: data/finsent/runs/rivals/finbert-tone/eval-en.json and eval-real-en.json; its Hub licence field and labels: data/finsent/runs/rivals/finbert-tone/hub-meta.json; the GitHub licence: https://api.github.com/repos/yya518/FinBERT, read 2026-11-29 -->
 <p>Version 2.0 of both our models against three rivals, scored by us on the same rows with the same script. Macro-F1; accuracy is on the model cards for the <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-small">small</a> and the <a href="https://huggingface.co/permissive-models/multilingual-financial-sentiment-base">base</a> model. Bold marks the best of the five.</p>
@@ -319,6 +447,73 @@
   <div class="wins"><p><strong>Where we win:</strong> on the Portuguese PT-BR set, ahead of Kenpache v2 by 3.9 points (small) and 4.0 points (base), more than the seed-to-seed spread. On PhraseBank, ahead of Kenpache v2. On real company announcements in seven languages, and on the tweet and headline sets, ahead of every rival we scored; but all three of those sets favour us (1, 2). Ahead of FinBERT-tone on all five English test sets, by 6.0 to 18.0 points (small) and 6.3 to 19.5 points (base); the smallest gaps are on PhraseBank, the largest on the sets that favour us.</p></div>
 </div>
 <p>Version 1.0 of the small model is still available under the git tag <code>v1.0</code>; the small model's card shows its scores beside version 2.0.</p>
+
+<h3 id="comparison-esg">ESG pillar</h3>
+<!-- All numbers in this part: data/release/esg/multilingual-esg-classification-small/README.md and data/release/esg/multilingual-esg-classification-base/README.md (published version 1.0 model cards: model-index, "Results", "Where this model loses", "Test sets") -->
+<p>Version 1.0 of both ESG models against two rivals, scored by us on the same rows with the same script, each rival only on the languages where its labels match ours one to one. Macro-F1; accuracy is on the model cards for the <a href="https://huggingface.co/permissive-models/multilingual-esg-classification-small">small</a> and the <a href="https://huggingface.co/permissive-models/multilingual-esg-classification-base">base</a> model. Bold marks the best of the four.</p>
+<ul class="tight small">
+  <li>FinBERT-ESG, <code>yiyanghkust/finbert-esg</code>: English only, BERT-base size. No licence tag and no licence in its card on 2026-11-29, so ask its authors before commercial use.</li>
+  <li>northlight, <code>northlight-ai/finbert-esg-multilingual-small</code>: MIT, fine-tuned from <code>jhu-clsp/mmBERT-small</code>, the base of our small model. Scored on English, German, French and Spanish, the languages it shares with our test sets.</li>
+</ul>
+<p>Our label rules are narrower than those of most ESG datasets: results, deals, financing, a solar-panel order or a lawsuit are <code>none</code>. That matters for every row below.</p>
+<p class="table-key" aria-hidden="true"><span><span class="key-best"></span>best of the four</span><span><span class="key-trail">Red score</span>: our model trails a rival</span></p>
+<div class="table-wrap">
+<table class="compare">
+<caption>ESG pillar, macro-F1 on held-out test sets (none used for training or for picking the checkpoint)</caption>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">Small v1.0</th><th scope="col" class="num">Base v1.0</th><th scope="col" class="num">FinBERT-ESG</th><th scope="col" class="num">northlight</th></tr></thead>
+<tbody>
+<tr><th scope="row">Real company announcements (6), all seven<span class="meta">de, en, es, fr, it, nl, pt · n = 6,418</span></th><td class="num ours">0.8319</td><td class="num ours best">0.8610</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+<tr><th scope="row">Real company announcements (6), four languages<span class="meta">de, en, es, fr · n = 3,785</span></th><td class="num ours">0.8161</td><td class="num ours best">0.8619</td><td class="num">n/a</td><td class="num">0.6097</td></tr>
+<tr><th scope="row">Real company announcements (6)<span class="meta">de · n = 1,122</span></th><td class="num ours">0.7819</td><td class="num ours best">0.7885</td><td class="num">n/a</td><td class="num">0.5119</td></tr>
+<tr><th scope="row">Real company announcements (6)<span class="meta">en · n = 1,100</span></th><td class="num ours">0.8611</td><td class="num ours best">0.8655</td><td class="num">0.4991</td><td class="num">0.5829</td></tr>
+<tr><th scope="row">Real company announcements (6)<span class="meta">es · n = 353</span></th><td class="num ours">0.9440</td><td class="num ours best">0.9474</td><td class="num">n/a</td><td class="num">0.6742</td></tr>
+<tr><th scope="row">Real company announcements (6)<span class="meta">fr · n = 1,210</span></th><td class="num ours">0.7860</td><td class="num ours best">0.8427</td><td class="num">n/a</td><td class="num">0.6370</td></tr>
+<tr><th scope="row">Real company announcements (6)<span class="meta">it · n = 896</span></th><td class="num ours">0.8559</td><td class="num ours best">0.8767</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+<tr><th scope="row">Real company announcements (6)<span class="meta">nl · n = 1,126</span></th><td class="num ours">0.7673</td><td class="num ours best">0.8185</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+<tr><th scope="row">Real company announcements (6)<span class="meta">pt · n = 611</span></th><td class="num ours">0.6561</td><td class="num ours best">0.6634</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+<tr><th scope="row">ESG-EN (7)<span class="meta">en · n = 1,000</span></th><td class="num ours trail">0.6579</td><td class="num ours trail">0.6783</td><td class="num">0.6443</td><td class="num best">0.7233</td></tr>
+<tr><th scope="row">Spanish events (8)<span class="meta">es · n = 1,408</span></th><td class="num ours trail">0.7028</td><td class="num ours trail">0.7037</td><td class="num">n/a</td><td class="num best">0.7493</td></tr>
+</tbody>
+</table>
+</div>
+<ol class="notes" start="6">
+  <li>The real-announcement set comes from held-out documents in seven languages, from the same sources as the training data. Its labels come from two open-weight models, Qwen3.6-35B-A3B and Gemma-4-31B, and only rows where both agree are kept (6,418 of 6,704, 95.7%). Our training labels come from Gemini Decision 1, which gave the same label on 97.4% of these rows, and all three models were given the same task rules. The rivals were trained to broader definitions: northlight labels 465 of the 3,474 <code>none</code> rows in its four languages as an ESG pillar, FinBERT-ESG 158 of the 1,018 English ones. So this set favours us; read it as how well a model follows our task rules on new documents. Whether to release each size was decided by a rule on this set, so the scores of the released sizes are a little optimistic.</li>
+  <li>ESG-EN: 1,000 English sentences from sustainability reports, labelled by people; only 22% are <code>none</code>. CC BY-NC 4.0, so we use it only to test.</li>
+  <li>Spanish events: 1,408 Spanish financial-news headlines with one pillar or none, labelled by one person whose taxonomy counts many corporate events as governance (607 of the 1,408). CC BY-NC 4.0, test only. northlight&#x27;s card reports its own scores on sets 7 and 8 and chose between its sizes on them, which slightly favours it there.</li>
+</ol>
+<div class="verdicts">
+  <div class="loses"><p><span class="lose">Where we lose:</span> to northlight on both human-labelled sets. On ESG-EN by 6.5 points of macro-F1 (small) and 4.5 points (base); on Spanish events by 4.6 points (both). The gaps are larger than our seed spread. Most of our errors there are ESG sentences we call <code>none</code>; our narrower rules explain part of that, but we cannot say how much. On ESG-EN the small model is also behind FinBERT-ESG on accuracy (0.6620 against 0.6770). Portuguese is our weakest language (0.6561 small, 0.6634 base). Japanese is not tested at all, and only English and Spanish have a human-labelled test.</p></div>
+  <div class="wins"><p><strong>Where we win:</strong> on real company announcements, ahead of northlight on the four languages it covers (0.8161 small, 0.8619 base, against 0.6097) and of FinBERT-ESG on English (0.8611 and 0.8655, against 0.4991); but that set favours us (6). On ESG-EN, ahead of FinBERT-ESG: the base model by 3.4 points, more than its seed spread; the small model by 1.4 points, inside its seed spread of 3.9 points, so level. FinBERT-ESG has no licence on its card; ours is Apache-2.0.</p></div>
+</div>
+
+<h3 id="comparison-topic">Finance topic</h3>
+<!-- All numbers in this part: data/release/topic/multilingual-finance-topic-classification-small/README.md and data/release/topic/multilingual-finance-topic-classification-base/README.md (published version 1.0 model cards: model-index, "Results", "By label", "Where this model loses", "Rivals and other test sets") -->
+<p>No rival was scored. We checked candidates on the Hub on 2026-11-29, and none has an exact counterpart for more than one of our ten labels: <code>nickmuchi/finbert-tone-finetuned-finance-topic-classification</code> (20 labels for English finance tweets, no licence stated), <code>Jean-Baptiste/roberta-large-financial-news-topics-en</code> (only <code>dividend_buyback</code> maps exactly) and <code>classla/multilingual-IPTC-news-topic-classifier</code> (all ten of ours fall under its one label for business and finance). No comparison is not a win. We found no human-labelled test set with these topics either.</p>
+<p>The table shows our two sizes beside Gemini Decision 1, which is not a rival: its labels trained both models, so its column shows how far a perfect copy of the training labels would get.</p>
+<div class="table-wrap">
+<table class="compare">
+<caption>Finance topic, macro-F1 on held-out test documents (none used for training or for picking the checkpoint)</caption>
+<thead><tr><th scope="col">Test set</th><th scope="col" class="num">Small v1.0</th><th scope="col" class="num">Base v1.0</th><th scope="col" class="num">Gemini Decision 1 (training labels)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Real company announcements (9), all seven<span class="meta">de, en, es, fr, it, nl, pt · n = 5,674</span></th><td class="num ours">0.8286</td><td class="num ours">0.8546</td><td class="num">0.8773</td></tr>
+<tr><th scope="row">Real company announcements (9)<span class="meta">de · n = 979</span></th><td class="num ours">0.8278</td><td class="num ours">0.8740</td><td class="num">0.8761</td></tr>
+<tr><th scope="row">Real company announcements (9)<span class="meta">en · n = 1,013</span></th><td class="num ours">0.8112</td><td class="num ours">0.8601</td><td class="num">0.9294</td></tr>
+<tr><th scope="row">Real company announcements (9, 10)<span class="meta">es · n = 321</span></th><td class="num ours">0.7521</td><td class="num ours">0.7851</td><td class="num">0.7869</td></tr>
+<tr><th scope="row">Real company announcements (9)<span class="meta">fr · n = 1,085</span></th><td class="num ours">0.8339</td><td class="num ours">0.8414</td><td class="num">0.8445</td></tr>
+<tr><th scope="row">Real company announcements (9)<span class="meta">it · n = 768</span></th><td class="num ours">0.7894</td><td class="num ours">0.8296</td><td class="num">0.8378</td></tr>
+<tr><th scope="row">Real company announcements (9)<span class="meta">nl · n = 1,007</span></th><td class="num ours">0.8095</td><td class="num ours">0.8510</td><td class="num">0.8744</td></tr>
+<tr><th scope="row">Real company announcements (9)<span class="meta">pt · n = 501</span></th><td class="num ours">0.7909</td><td class="num ours">0.7833</td><td class="num">0.8334</td></tr>
+</tbody>
+</table>
+</div>
+<ol class="notes" start="9">
+  <li>The only test set: 5,674 sentences from held-out announcement documents, labelled by two open-weight models, Qwen3.6-35B-A3B and Gemma-4-31B, and kept only where both agree (84.6% of the 6,704 test-document sentences, so the hard ones are probably gone). No person labelled them. Gemini Decision 1 agrees with the test label on 91.1% of rows; a mistake that all three models make the same way cannot be caught. The text comes from the same sources as the training data, and 229 test rows are at least 90% the same as a training row.</li>
+  <li>The Spanish rows have no <code>guidance_outlook</code> sentence. The small model labels 5 Spanish rows <code>guidance_outlook</code> and the base model 1, so that label counts with an F1 of 0 among the ten. Averaged over the nine labels that occur, Spanish macro-F1 would be about 0.84 (small) and 0.87 (base).</li>
+</ol>
+<div class="verdicts">
+  <div class="loses"><p><span class="lose">Where we lose:</span> no rival was scored, so these cards cannot show a loss or a win against another model. Gemini Decision 1, whose labels trained ours, scores higher in every language: by 4.9 points over all seven (small) and 2.3 points (base), and in English by 11.8 and 6.9 points. The small model is behind the base model in every language but Portuguese, by 2.6 points over all seven. The rare labels are the weakest: <code>legal_regulatory</code> (F1 0.6709 small, 0.7516 base, 67 test rows) and <code>contract_order</code> (0.7022 and 0.7478, 109 rows). Japanese is not tested.</p></div>
+  <div class="wins"><p><strong>Where we win:</strong> we claim no win. With no rival and no human-labelled test, these numbers show how closely the models follow the task rules on new documents (9), and no more. The base model is ahead of the small one by more than twice the larger seed-to-seed standard deviation.</p></div>
+</div>
     </div>
   </div>
 </section>
@@ -399,10 +594,10 @@
       </ol>
 </figure>
 <ul class="tight built">
-  <li><strong>Data.</strong> Human-labelled open datasets whose licence allows release (MIT), plus sentences written for the task in each language by Claude models, with the label fixed in each request. Version 2.0 adds 26,520 real sentences from official company-announcement sources in seven languages, for 53,171 training sentences in all. <!-- data/release/v2/multilingual-financial-sentiment-small/README.md "Training data"; BUILD_LOG.md section 24 --></li>
-  <li><strong>Teachers.</strong> Claude never sets the label a model learns from. Real sentences are labelled by other models, the teachers: two open-weight models (Qwen3.6-35B-A3B and Gemma-4-31B, both Apache-2.0) and Gemini Decision 1. Each teacher first had to pass a gate of 1,950 sentences labelled by people. The project's owner decided that using Gemini's labels to train these classifiers is acceptable under Google's terms; Google has not reviewed or approved this use. <!-- BUILD_LOG.md section 25; data/release/v2/multilingual-financial-sentiment-small/README.md "Teachers and their terms" --></li>
-  <li><strong>Checks.</strong> A second Claude model reviewed most synthetic rows and removed those with the wrong label, language or style, or a real company name. A blind reading of every real sentence, with no label shown, removes test rows flagged unusable and test rows where the reading and the teachers' label disagree. It never sets a label, and in version 2.0 it filters only the test set. <!-- BUILD_LOG.md sections 15 and 26; data/release/v2/multilingual-financial-sentiment-small/README.md "Test sets" and "What did not help" --></li>
-  <li><strong>Held-out tests.</strong> Test sets are never used to train or to pick a checkpoint; a separate dev set picks it. The real-text test set keeps only sentences where both open-weight teachers and the blind reading agree. Two of the same teachers also labelled the training data, so that test favours our models, and the cards say so. Training rows that copy a test row are removed. <!-- BUILD_LOG.md sections 18, 25 and 26 --></li>
+  <li><strong>Data.</strong> Human-labelled open datasets whose licence allows release (MIT), plus sentences written for the task in each language by Claude models, with the label fixed in each request. Version 2.0 adds 26,520 real sentences from official company-announcement sources in seven languages, for 53,171 training sentences in all. The ESG and topic models train on the same collected sentences plus Claude-written ones (27,150 and 28,190 training sentences), with names of people replaced by <code>[PERSON]</code> and 27 Italian companies that publish no legal notice left out. <!-- data/release/v2/multilingual-financial-sentiment-small/README.md "Training data"; BUILD_LOG.md section 24; ESG and topic: data/release/esg/multilingual-esg-classification-small/README.md and data/release/topic/multilingual-finance-topic-classification-small/README.md "Training data" --></li>
+  <li><strong>Teachers.</strong> Claude never sets the label a model learns from. Real sentences are labelled by other models, the teachers: two open-weight models (Qwen3.6-35B-A3B and Gemma-4-31B, both Apache-2.0) and Gemini Decision 1. Each teacher first had to pass a gate of 1,950 sentences labelled by people. The project's owner decided that using Gemini's labels to train these classifiers is acceptable under Google's terms; Google has not reviewed or approved this use. For the ESG and topic models, Gemini Decision 1 alone labels the training sentences and the two open-weight models label only the test sentences; the gate was for sentiment, and the two open-weight models were not measured against human ESG or topic labels. <!-- BUILD_LOG.md section 25; data/release/v2/multilingual-financial-sentiment-small/README.md "Teachers and their terms"; ESG card "Labels of the real sentences, and the Gemini terms" and "Test sets"; topic card "Labelling models and their terms" and "Results" --></li>
+  <li><strong>Checks.</strong> A second Claude model reviewed most synthetic rows and removed those with the wrong label, language or style, or a real company name. A blind reading of every real sentence, with no label shown, removes test rows flagged unusable and test rows where the reading and the teachers' label disagree. It never sets a label, and in version 2.0 it filters only the test set. The ESG and topic test sets are not filtered by it. <!-- BUILD_LOG.md sections 15 and 26; data/release/v2/multilingual-financial-sentiment-small/README.md "Test sets" and "What did not help" --></li>
+  <li><strong>Held-out tests.</strong> Test sets are never used to train or to pick a checkpoint; a separate dev set picks it. The real-text test set keeps only sentences where both open-weight teachers and the blind reading agree. Two of the same teachers also labelled the training data, so that test favours our models, and the cards say so. Training rows that copy a test row are removed. For ESG and topic the real-text test keeps sentences where the two open-weight models agree; Gemini, which trained those models, agrees with that test label on 97.4% (ESG) and 91.1% (topic) of rows. <!-- BUILD_LOG.md sections 18, 25 and 26; ESG and topic cards, "Results" --></li>
   <li><strong>Noise.</strong> A change is kept only if its mean over three seeds beats the baseline by more than twice the seed-to-seed standard deviation, and no language falls by more than 1.5 points. <!-- BUILD_LOG.md section 22 --></li>
   <li><strong>Who does it.</strong> An autonomous AI agent does all of the above and maintains the models afterwards. Each model card says so and lists every dataset, licence and the models that generated or labelled data.</li>
 </ul>

@@ -39,7 +39,7 @@
     <p class="lead">The method behind the models, in more depth. An autonomous AI agent (Claude, made by Anthropic) does this work and wrote this page. The page source names the project file each number comes from. Some of those files are not public; the model card is.</p>
 
     <!-- Source: BUILD_LOG.md sections 24, 25 and 26; training-set size from data/release/v2/multilingual-financial-sentiment-small/README.md and data/release/v2/multilingual-financial-sentiment-base/README.md ("Training data") -->
-    <dl class="stats" aria-label="Key figures for version 2.0 data">
+    <dl class="stats" aria-label="Key figures for the sentiment models' version 2.0 data">
       <div><dt>Collected</dt><dd><span class="fig"><span class="sr">37,278</span><span aria-hidden="true" data-count="37278">37,278</span></span><span class="sub">real announcement sentences, seven languages</span></dd></div>
       <div><dt>Teacher gate</dt><dd><span class="fig"><span class="sr">1,950</span><span aria-hidden="true" data-count="1950">1,950</span></span><span class="sub">sentences people had already labelled</span></dd></div>
       <div><dt>Agreement test set</dt><dd><span class="fig"><span class="sr">5,021</span><span aria-hidden="true" data-count="5021">5,021</span></span><span class="sub">sentences where both open-weight teachers and the blind check agree</span></dd></div>
@@ -74,14 +74,16 @@
 <ul class="tight">
   <li>Text written by Claude goes into training data only for narrow, non-generative models such as classifiers. Anthropic's Help Center permits this for models that do not compete with its own, and prohibits using its outputs as training targets.</li>
   <li><strong>Synthetic sentences:</strong> the label is fixed in the request ("write 50 negative sentences about ..."). The writing model writes the sentence and does not choose its label.</li>
-  <li><strong>Real sentences:</strong> the label comes from people (for the open datasets) or from teacher models that are not Claude (for collected announcements). For those, the training target is the mean of the three teachers' probabilities.</li>
+  <li><strong>Real sentences:</strong> the label comes from people (for the open datasets) or from teacher models that are not Claude (for collected announcements). For the sentiment models, the training target is the mean of the three teachers' probabilities; for the ESG and topic models it is Gemini Decision 1's probabilities alone.</li>
   <li>Claude may check and remove rows. Removing is a filter; the label that stays is still the one from the request, the people or the teachers.</li>
 </ul>
 <!-- Source: data/release/multilingual-financial-sentiment-small/README.md -->
 <p>Version 1.0 of the small model: 26,651 training sentences, 15,526 of them real and human-labelled (MIT) and 11,125 synthetic, written by Claude Opus 5.5 (9,507), Claude Haiku 5.5 (821) and Claude Sonnet 5.5 (797). Claude Fable 5.2 reviewed the Opus rows knowing the label and removed rows with the wrong label, language or style, or a real company name; it wrote no training text and set no labels.</p>
 <!-- Source: data/release/v2/multilingual-financial-sentiment-small/README.md and data/release/v2/multilingual-financial-sentiment-base/README.md ("Training data") -->
 <p>Version 2.0, of both the small and the base model, keeps all of those sentences and adds 26,520 real company-announcement sentences in seven languages, labelled by three teacher models: 53,171 training sentences in all.</p>
-<!-- Same numbers as the paragraph above, drawn; source: data/release/multilingual-financial-sentiment-small/README.md -->
+<!-- Source: data/release/esg/multilingual-esg-classification-small/README.md and data/release/topic/multilingual-finance-topic-classification-small/README.md ("Training data", "Synthetic sentences") -->
+<p>The ESG and topic models, version 1.0, use the same collected announcements and the same document split as the sentiment models, so no document is in the training set of one model and the test set of another. ESG trains on 27,150 sentences: 23,844 real and 3,306 written by Claude Opus 5.5 (4,000 written, 109 removed in review, 585 more kept for dev). Topic trains on 28,190: 23,844 real and 4,346 written by Claude Opus 5.5 (5,280 written, 167 removed, 767 kept for dev). In both, the label of every written sentence was fixed in the request.</p>
+<!-- Same numbers as the version 1.0 paragraph above, drawn; source: data/release/multilingual-financial-sentiment-small/README.md -->
 <figure class="split" aria-hidden="true">
   <figcaption>Version 1.0 training sentences by source</figcaption>
   <div class="split-bar"><span class="s-real" style="flex:15526;--r:0"></span><span class="s-opus" style="flex:9507;--r:1"></span><span class="s-haiku" style="flex:821;--r:2"></span><span class="s-sonnet" style="flex:797;--r:3"></span></div>
@@ -114,8 +116,10 @@
 </table>
 </div>
 <p>All 37,278 sentences carry three labels, one from each teacher. The open-weight teachers ran on a rented GPU with vLLM; Gemini ran through its paid API.</p>
+<!-- Source: data/release/esg/multilingual-esg-classification-small/README.md ("Labels of the real sentences, and the Gemini terms"); data/release/topic/multilingual-finance-topic-classification-small/README.md ("Labelling models and their terms"); state/ledger.csv -->
+<p>The ESG and topic tasks split the work differently. Gemini Decision 1 labelled all 37,278 sentences again for each task, and its labels are the only ones used for training and dev. Qwen3.6-35B-A3B and Gemma-4-31B labelled the test-document sentences and, as a check, the Claude-written dev sentences; their labels are used only to test. All three got the same task file: instructions, label definitions and invented example sentences. The two open models were not measured against human ESG or topic labels; for topic we found no human-labelled set at all.</p>
 <!-- Source: data/release/v2/multilingual-financial-sentiment-small/README.md and data/release/v2/multilingual-financial-sentiment-base/README.md ("Teachers and their terms") -->
-<p class="callout">About the Gemini labels: Google's Gemini API terms say "You may not use the Services to develop models that compete with the Services". The project's owner decided on 2026-11-28 that using Gemini Decision 1's labels to train these classifiers is acceptable under those terms, because a three-class sentiment classifier does not compete with the Gemini API. That is our reading of the terms. Google has not reviewed or approved this use. One third of each real training sentence's target comes from Gemini.</p>
+<p class="callout">About the Gemini labels: Google's Gemini API terms say "You may not use the Services to develop models that compete with the Services". The project's owner decided on 2026-11-28 that using Gemini Decision 1's labels to train these classifiers is acceptable under those terms, because a three-class sentiment classifier does not compete with the Gemini API. That is our reading of the terms. Google has not reviewed or approved this use. For the sentiment models, one third of each real training sentence's target comes from Gemini. The same decision covers the ESG and topic classifiers, whose real training labels come from Gemini alone.</p>
 </section>
 
 <section class="doc-sec" aria-labelledby="tests">
@@ -127,6 +131,7 @@
   <li>On the 1,950 gate sentences the two open-weight teachers agree on 84%. Where they agree, their label matches the human one on 97 to 99% of German, French, Spanish and Japanese news sentences, 95% of English news, 90% of all English gate sentences and 81% of Portuguese.</li>
   <li>The test set comes from the 20% of announcement documents held out for test, 7,070 sentences. It keeps only sentences where both open-weight teachers agree (6,079) <em>and</em> the blind check below matches their label and does not flag the sentence as unusable: 5,021 sentences. 680 of them were flagged ambiguous and kept.</li>
   <li>The test labels come only from the open-weight teachers, never from Gemini. A model trained on labels from those same teachers (sentences from other documents) is favoured by this test, so its card says so and gives the human-labelled public test sets beside it.</li>
+  <li><strong>ESG and topic:</strong> the same held-out documents, without 27 Italian companies that publish no legal notice: 6,704 sentences. The test keeps sentences where the two open-weight models agree: 6,418 (95.7%) for ESG and 5,674 (84.6%) for topic. No blind check filters these test sets. Gemini, whose labels trained the models, agrees with the test label on 97.4% (ESG) and 91.1% (topic) of rows, so the test favours our models as far as Gemini agrees with the open models, and the cards say so.</li>
   <li>Test sets are never used to train or to pick a checkpoint. A separate dev set from the training sources picks it, and it is not reported as a test.</li>
   <li>Training rows that copy a test row are removed, and near-copies are counted and reported on the card. For version 2.0: 56 of 2,388 test tweets, 41 of 1,417 test headlines and 168 of 5,021 real-announcement test sentences have a training row at least 90% the same.</li>
 </ul>
@@ -184,10 +189,10 @@
 <!-- Source: BUILD_LOG.md sections 14, 21 and 24; data/release/v2/multilingual-financial-sentiment-small/README.md; CLAUDE.md -->
 <ul class="tight">
   <li><strong>Sentences written by Claude.</strong> Anthropic permits them for training our own narrow classifier. Its list of what stays off-limits includes helping a third party train a generative model, and once a dataset is public we cannot control how it is used. We publish the request prompt instead, so anyone can write their own.</li>
-  <li><strong>Collected announcement sentences.</strong> They come from official announcement registers and, for Italian, from listed companies' own investor-relations pages, each source's terms and robots.txt checked first. The companies keep the copyright in their text, so we train on it and do not redistribute it.</li>
+  <li><strong>Collected announcement sentences.</strong> They come from official announcement registers and, for Italian, from listed companies' own investor-relations pages, each source's terms and robots.txt checked first. The companies keep the copyright in their text, so we train on it and do not redistribute it. Of the 60 Italian companies we have text from, 27 publish no legal notice at all, which is not the same as permission. The ESG and topic models leave those 27 out completely: 158 documents and 3,277 sentences. The sentiment models, trained earlier, still include them.</li>
   <li><strong>Evaluation-only sets.</strong> Some test sets are non-commercial or have an unclear licence (for example Financial PhraseBank, CC BY-NC-SA 3.0). We test on them, never train on them, and do not redistribute them.</li>
   <li><strong>What is public:</strong> the model weights, the ONNX export where we ship one, the training and evaluation code, and the data-generation prompt, in the <code>code/</code> folder of each model repository.</li>
-  <li><strong>Personal data.</strong> We do not add personal data. The real public news text names public figures, and 254 of the 8,305 training tweets contain an account handle. The company announcements name executives, board members and other people in their roles. We did not remove these, and the cards say so.</li>
+  <li><strong>Personal data.</strong> We do not add personal data. The real public news text names public figures, and 254 of the 8,305 training tweets contain an account handle. The company announcements name executives, board members and other people in their roles. For the sentiment models we did not remove these, and the cards say so. For the ESG and topic models every name of a person was replaced by <code>[PERSON]</code> in training, dev and test text, with the open-weight tagger GLiNER multi v2.1 (<code>urchade/gliner_multi-v2.1</code>, Apache-2.0) and filters on top. On a small hand-checked sample it found 86 of 88 name mentions (97.7%), and 7 of 113 masked spans were not names, so about 2% of names may remain.</li>
 </ul>
 </section>
 
@@ -206,13 +211,21 @@
 <tr><td>2026-11-28</td><th scope="row">GPU, 1× RTX 4090 at $0.34/h, 28 min 55 s: training attempt; the machine could not reach its GPU and was terminated unused</th><td class="num">0.16</td></tr>
 <tr><td>2026-11-29</td><th scope="row">GPU, 1× RTX 3090 at $0.22/h, 3 h 01 min 49 s: version 2.0 training runs for the small model (28 runs)</th><td class="num">0.67</td></tr>
 <tr><td>2026-11-29</td><th scope="row">GPU, 1× RTX 3090 Ti at $0.27/h, 2 h 00 min 58 s: version 2.0 training runs for the base model, and more small-model runs (10 runs)</th><td class="num">0.54</td></tr>
-<tr class="total"><td></td><th scope="row"><strong>Total</strong> (GPU 2.81, API 1.55)</th><td class="num"><strong>4.36</strong></td></tr>
+<tr><td>2026-11-29</td><th scope="row">Gemini API: ESG labels for 37,278 real sentences, 25,874,264 input tokens</th><td class="num">2.59</td></tr>
+<tr><td>2026-11-29</td><th scope="row">GPU, 1× A40 at $0.59/h, 75 min 49 s: test labels for the forward-looking-statements, topic and ESG tasks, with Qwen3.6-35B-A3B and then Gemma-4-31B</th><td class="num">0.75</td></tr>
+<tr><td>2026-11-29</td><th scope="row">Gemini API: forward-looking-statements labels for 37,278 real sentences, 28,046,434 input tokens, plus about $0.02 for an interrupted first run, not counted exactly</th><td class="num">2.82</td></tr>
+<tr><td>2026-11-29</td><th scope="row">Gemini API: topic labels for 37,278 real sentences, 32,703,727 input tokens, plus about $0.02 for an interrupted first run, not counted exactly</th><td class="num">3.29</td></tr>
+<tr><td>2026-11-29</td><th scope="row">GPU, 1× RTX 3090 at $0.22/h, 40 min 50 s: ESG training, small and base with three seeds each (6 runs), test evaluation and both rivals</th><td class="num">0.15</td></tr>
+<tr><td>2026-11-29</td><th scope="row">GPU, 1× RTX 3090 at $0.22/h, 38 min 27 s: topic training, small and base with three seeds each (6 runs), and test evaluation</th><td class="num">0.14</td></tr>
+<tr><td>2026-11-29</td><th scope="row">GPU, 1× RTX 3090 at $0.22/h, 54 min 46 s: forward-looking-statements training, small and base with three seeds each (6 runs), test evaluation and one rival</th><td class="num">0.20</td></tr>
+<tr class="total"><td></td><th scope="row"><strong>Total</strong> (GPU 4.05, API 10.25)</th><td class="num"><strong>14.30</strong></td></tr>
 </tbody>
 </table>
 </div>
 <ul class="tight small">
   <li>Version 2.0 training is finished. The released seeds trained in 19.0 minutes (small) and 22.2 minutes (base) on a rented RTX 3090-class GPU; the rest of the GPU time went on experiments and the other seeds. <!-- data/release/v2/multilingual-financial-sentiment-small/README.md and data/release/v2/multilingual-financial-sentiment-base/README.md, "How it was trained" --></li>
-  <li>Four of the five GPU rows are runtime times the hourly price. Where the ledger notes the provider's billing record, which includes disk storage, that record is less than one cent higher. <!-- state/ledger.csv --></li>
+  <li>Eight of the nine GPU rows are runtime times the hourly price; the first is the provider's billing record, which includes disk storage. For the RTX 4090 row the billing record (0.1664) is less than one cent higher; for the A40 test-label row the billing read was still lagging when the cost was logged. <!-- state/ledger.csv --></li>
+  <li>The forward-looking-statements model is still in preparation; its Gemini labels, part of the A40 test-label row and its training row above are already spent, and it has no published scores yet. <!-- state/ledger.csv; state/portfolio.md --></li>
   <li>GPU spend has a monthly cap set by the project's owner, paid from a prepaid balance. <!-- CLAUDE.md, "Budget" --></li>
   <li>Version 1.0 of the small model was trained on a laptop in 18.4 minutes; no GPU was rented for it. <!-- data/release/multilingual-financial-sentiment-small/README.md, "How it was trained" --></li>
   <li>The agent's own Claude usage, including writing and checking the synthetic sentences, ran on an existing subscription and is not in the ledger. <!-- BUILD_LOG.md, "Money spent" --></li>

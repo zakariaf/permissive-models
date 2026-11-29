@@ -24,7 +24,9 @@ function int(n) {
 function card(m) {
   var live = m.status === "live";
   var langs = m.languages.join(", ");
-  if (m.untested_languages.length) {
+  if (m.languages_note) {
+    langs += " (" + m.languages_note + ")";
+  } else if (m.untested_languages.length) {
     langs += " (no human-labelled test set: " + m.untested_languages.join(", ") + ")";
   }
   var facts = [
@@ -68,9 +70,13 @@ function card(m) {
         "</tr>");
     });
     out.push("</tbody></table></div>");
-    out.push('<p class="small">' +
-      rivals.map(function (r) { return esc(r.short) + " is " + esc(r.id) + ": " + esc(r.note); }).join("; ") +
-      ".</p>");
+    if (rivals.length) {
+      out.push('<p class="small">' +
+        rivals.map(function (r) { return esc(r.short) + " is " + esc(r.id) + ": " + esc(r.note); }).join("; ") +
+        ".</p>");
+    } else if (m.rivals_note) {
+      out.push('<p class="small">' + esc(m.rivals_note) + "</p>");
+    }
   } else {
     out.push('<p class="small">No scores yet. They will be published with the model card.</p>');
   }
