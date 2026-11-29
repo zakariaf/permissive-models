@@ -1,0 +1,62 @@
+{
+  "updated": "2026-11-29",
+  "models": [
+    {
+      "name": "multilingual-financial-sentiment-small",
+      "hub_id": "permissive-models/multilingual-financial-sentiment-small",
+      "url": "https://huggingface.co/permissive-models/multilingual-financial-sentiment-small",
+      "status": "live",
+      "version": "1.0",
+      "next_version": "2.0",
+      "released": "2026-11-28",
+      "source": "data/release/multilingual-financial-sentiment-small/README.md (the published model card)",
+      "task": "Financial sentiment of one sentence (text classification)",
+      "summary": "Reads one sentence about a company, a market or the economy and says whether it is negative, neutral or positive for an investor in what the sentence is about.",
+      "labels": ["negative", "neutral", "positive"],
+      "languages": ["English", "German", "French", "Spanish", "Italian", "Portuguese", "Dutch", "Japanese"],
+      "untested_languages": ["Italian", "Dutch"],
+      "licence": "Apache-2.0",
+      "parameters": 140642691,
+      "base_model": "jhu-clsp/mmBERT-small",
+      "base_model_licence": "MIT",
+      "metric": "Macro-F1",
+      "rivals": [
+        {"id": "Kenpache/finbert-multilingual-v2", "short": "Kenpache v2", "note": "Apache-2.0, 307,532,547 parameters (about 2.2 times ours), no Italian, Portuguese or Dutch"},
+        {"id": "ProsusAI/finbert", "short": "finbert", "note": "English only, CC BY-NC-SA 4.0 (not for commercial use)"}
+      ],
+      "scores": [
+        {"test_set": "Kenpache eval, five languages (from the rival's own corpus)", "lang": "en, de, fr, es, ja", "n": 3897, "score": 0.7590,
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.8678, "ProsusAI/finbert": null}},
+        {"test_set": "Financial PhraseBank, all agree (finbert was trained on it)", "lang": "en", "n": 2264, "score": 0.8954,
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.9330, "ProsusAI/finbert": 0.9625}},
+        {"test_set": "Sentiments-FinBERT-PT-BR", "lang": "pt", "n": 503, "score": 0.6959,
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.6935, "ProsusAI/finbert": null}},
+        {"test_set": "Finance tweets (same source as our training data)", "lang": "en", "n": 2388, "score": 0.8322,
+         "rivals": {"Kenpache/finbert-multilingual-v2": 0.7201, "ProsusAI/finbert": 0.6682}}
+      ],
+      "caveat": "Loses to the larger Kenpache v2 on that model's own test set in all five languages. All non-English training text is synthetic, and Italian and Dutch are untested on real text."
+    },
+    {
+      "name": "multilingual-financial-sentiment-base",
+      "hub_id": "permissive-models/multilingual-financial-sentiment-base",
+      "url": "https://huggingface.co/permissive-models/multilingual-financial-sentiment-base",
+      "status": "coming",
+      "version": "2.0",
+      "released": null,
+      "source": "data/release/multilingual-financial-sentiment-base/README.md (parameter count of the same mmBERT-base architecture with a 3-class head)",
+      "task": "Financial sentiment of one sentence (text classification)",
+      "summary": "The same task and labels as the small model, on the larger mmBERT-base, trained with real company-announcement text added.",
+      "labels": ["negative", "neutral", "positive"],
+      "languages": ["English", "German", "French", "Spanish", "Italian", "Portuguese", "Dutch", "Japanese"],
+      "untested_languages": [],
+      "licence": "Apache-2.0",
+      "parameters": 307532547,
+      "base_model": "jhu-clsp/mmBERT-base",
+      "base_model_licence": "MIT",
+      "metric": "Macro-F1",
+      "rivals": [],
+      "scores": [],
+      "caveat": "Not released yet. Its scores, including where it loses, will be on its model card."
+    }
+  ]
+}
